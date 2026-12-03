@@ -1,0 +1,468 @@
+.page {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.missing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--gutter);
+}
+
+/* The question */
+.problem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: var(--space-5);
+}
+
+.crumbs {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.question {
+  max-width: 900px;
+  font-size: var(--text-xl);
+  line-height: 32px;
+  letter-spacing: -0.022em;
+  overflow-wrap: anywhere;
+}
+
+.origin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  color: var(--ink-3);
+}
+
+.complaint {
+  margin: 4px 0 0;
+  max-width: 760px;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: var(--text-base);
+  line-height: 22px;
+}
+
+.flagged {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 900px;
+  font-size: var(--text-xs);
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.flagged ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The finding may not answer the complaint: said before the verdict. */
+.changed {
+  max-width: 900px;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.flaggedLabel {
+  flex: none;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.statusLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-3);
+  margin-top: 6px;
+}
+
+.stage {
+  font-weight: 600;
+}
+
+/* Answer, evidence and path on the left; the decision sticks on the right. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "answer decision"
+    "evidence decision"
+    "run decision";
+  column-gap: var(--space-8);
+  row-gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.answer {
+  grid-area: answer;
+  min-width: 0;
+}
+
+.evidenceArea {
+  grid-area: evidence;
+  min-width: 0;
+}
+
+.decisionColumn {
+  grid-area: decision;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--topbar) + var(--space-4));
+  max-height: calc(100vh - var(--topbar) - var(--space-6));
+  overflow-y: auto;
+}
+
+.run {
+  grid-area: run;
+  min-width: 0;
+  padding-top: var(--space-4);
+}
+
+/* The finding */
+.finding {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.headline {
+  font-size: var(--text-sm);
+  line-height: 20px;
+}
+
+.kind {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.amounts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-6);
+}
+
+.was,
+.now,
+.only {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.competing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-6);
+  border-left: 1px solid var(--line);
+}
+
+.competing ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.competing li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.competingAmount {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--warn);
+}
+
+.amountLabel {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.amountRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+}
+
+.bigAmount {
+  font-size: var(--text-3xl);
+  line-height: 52px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.struck {
+  font-size: var(--text-2xl);
+  line-height: 52px;
+  font-weight: 450;
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--bad);
+}
+
+.amountWhere {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.arrow {
+  margin-top: 34px;
+  color: var(--ink-3);
+  flex: none;
+}
+
+.explanation {
+  max-width: 760px;
+}
+
+.explanation p {
+  font-size: var(--text-base);
+  line-height: 22px;
+  color: var(--ink-2);
+}
+
+/* The decision */
+.decision {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow-paper);
+}
+
+.decisionTitle {
+  font-size: var(--text-md);
+}
+
+.effect {
+  color: var(--ink-2);
+  font-size: var(--text-base);
+  line-height: 22px;
+}
+
+.doubts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.warnings {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+}
+
+.warnTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--warn);
+  font-size: var(--text-sm);
+}
+
+.warnList {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.warnList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 6px 0;
+  border-top: 1px solid color-mix(in srgb, var(--warn) 18%, transparent);
+  color: var(--ink);
+}
+
+.warnList li > span:first-child {
+  flex: 1;
+}
+
+.allChecks summary {
+  font-size: var(--text-xs);
+}
+
+.restated {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--agent-soft);
+  color: var(--ink);
+}
+
+.confirm {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  font-weight: 500;
+}
+
+.blocked {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.reasonLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.reasonHint {
+  font-weight: 400;
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.reviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.approved {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ok) 35%, var(--line)),
+    var(--shadow-paper);
+}
+
+.rejected {
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    var(--shadow-paper);
+}
+
+.caseLink {
+  color: var(--ink-2);
+}
+
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+/* The path */
+.runTitle {
+  font-size: var(--text-md);
+  margin-bottom: var(--space-2);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0 0 var(--space-3);
+}
+
+.stats div {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.stats dt {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.stats dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.statNote {
+  font-weight: 400;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.timing {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+/* One column: finding, evidence, warnings and decision, then the path. Nothing is fixed to the viewport. */
+@media (max-width: 1099px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "answer"
+      "evidence"
+      "decision"
+      "run";
+  }
+  .decisionColumn {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .question {
+    font-size: var(--text-lg);
+    line-height: 26px;
+  }
+  .bigAmount {
+    font-size: var(--text-2xl);
+    line-height: 42px;
+  }
+  .struck {
+    font-size: var(--text-lg);
+    line-height: 32px;
+  }
+  .arrow {
+    display: none;
+  }
+  .decision {
+    padding: var(--space-4);
+  }
+}

@@ -1,0 +1,277 @@
+.create {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) auto;
+  align-items: end;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+}
+
+.createField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.createActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.create > :global(.why) {
+  grid-column: 1 / -1;
+}
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.filters {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-lg);
+  background: var(--sunken);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.filter:hover {
+  color: var(--ink);
+}
+
+.filter[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-paper);
+}
+
+.filterCount {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 260px;
+  max-width: 100%;
+  height: var(--control);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-3);
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft-2);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+}
+
+.tableFrame {
+  overflow-x: auto;
+}
+
+.table td {
+  vertical-align: middle;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+}
+
+.title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.colDocs {
+  white-space: nowrap;
+}
+
+.colValues {
+  width: 22%;
+  min-width: 140px;
+}
+
+.colWhen {
+  white-space: nowrap;
+}
+
+.next {
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nextReview {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--warn);
+}
+
+.none {
+  padding: var(--space-6);
+  color: var(--ink-3);
+}
+
+@media (max-width: 760px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  /* On a phone the account rows come first: they are what to act on. */
+  .chart {
+    order: 1;
+  }
+
+  .colDocs,
+  .colWhen {
+    display: none;
+  }
+
+  .create {
+    grid-template-columns: 1fr;
+  }
+
+  /* Phones: one stacked row per account (name, then the next step beside the values), never a sideways table. */
+  .tableFrame {
+    overflow-x: visible;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name name"
+      "values next";
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .table td.colDocs,
+  .table td.colWhen {
+    display: none;
+  }
+
+  .table td:first-child {
+    grid-area: name;
+  }
+
+  .colValues {
+    grid-area: values;
+  }
+
+  .colNext {
+    grid-area: next;
+    justify-self: end;
+  }
+
+  /* The older-version count wraps instead of pushing into the values bar. */
+  .colNext :global(.meta) {
+    display: block;
+    max-width: 150px;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .name {
+    min-width: 0;
+  }
+
+  .description {
+    display: none;
+  }
+}
+
+.values {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nextStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Scenario descriptions can be long: one line here, the full text on the account page. */
+.description {
+  overflow: hidden;
+  max-width: 56ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

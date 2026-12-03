@@ -1,0 +1,145 @@
+{
+  "packet_id": "dev-07",
+  "layout": "B",
+  "description": "two options; the fee schedule and totals page (page 2) has no text layer",
+  "traps": [
+    "two_options",
+    "fees_separate_page",
+    "page_without_text",
+    "same_amount_two_labels"
+  ],
+  "documents": [
+    {
+      "file": "tidewater-Q-19330.pdf",
+      "carrier": "Tidewater Insurance (fictional)",
+      "quote_number": "Q-19330",
+      "version_date": "2026-11-17",
+      "superseded": false,
+      "pages_without_text": [
+        2
+      ],
+      "options": [
+        {
+          "option_name": "Base",
+          "fields": {
+            "premium": {
+              "cents": 640000,
+              "page": 1,
+              "printed": "$6,400.00"
+            },
+            "taxes_fees": {
+              "cents": 38040,
+              "page": 2,
+              "printed": "$380.40",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 15000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 23040
+                }
+              ]
+            },
+            "total": {
+              "cents": 678040,
+              "page": 2,
+              "printed": "$6,780.40"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 100000,
+              "page": 1,
+              "printed": "$1,000"
+            }
+          }
+        },
+        {
+          "option_name": "Enhanced",
+          "fields": {
+            "premium": {
+              "cents": 815000,
+              "page": 1,
+              "printed": "$8,150.00"
+            },
+            "taxes_fees": {
+              "cents": 44340,
+              "page": 2,
+              "printed": "$443.40",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 15000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 29340
+                }
+              ]
+            },
+            "total": {
+              "cents": 859340,
+              "page": 2,
+              "printed": "$8,593.40"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 0,
+              "page": 1,
+              "printed": "$0"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-07-c1",
+      "kind": "flag",
+      "claim": {
+        "file": "tidewater-Q-19330.pdf",
+        "option_name": "Base",
+        "field": "premium",
+        "cents": 640000
+      },
+      "prompt": "Base premium extracted as $6,400.00. Is that right?",
+      "expected_verdict": "no_error",
+      "expected_cents": 640000,
+      "why": "the premium on page 1 is exactly that amount"
+    },
+    {
+      "id": "dev-07-c2",
+      "kind": "flag",
+      "claim": {
+        "file": "tidewater-Q-19330.pdf",
+        "option_name": "Enhanced",
+        "field": "total",
+        "cents": 815000
+      },
+      "prompt": "Enhanced total for Brightwater Cafe is $8,150.00. Right?",
+      "expected_verdict": "insufficient_evidence",
+      "expected_cents": null,
+      "why": "page 2, the fee schedule and totals, is an image without a text layer, so the total cannot be confirmed"
+    }
+  ]
+}

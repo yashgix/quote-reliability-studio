@@ -1,0 +1,151 @@
+{
+  "packet_id": "dev-03",
+  "layout": "A",
+  "description": "revised quote Q-30962 (Version 1 superseded by Version 2), deductible not stated, occurrence and aggregate printed on one row, aggregate repeated as products aggregate",
+  "traps": [
+    "revised_quote",
+    "missing_deductible",
+    "occurrence_next_to_aggregate",
+    "same_amount_two_labels"
+  ],
+  "documents": [
+    {
+      "file": "westbrook-Q-30962.pdf",
+      "carrier": "Westbrook Specialty (fictional)",
+      "quote_number": "Q-30962",
+      "version_date": "2026-11-04",
+      "superseded": true,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Quote",
+          "fields": {
+            "premium": {
+              "cents": 1820000,
+              "page": 1,
+              "printed": "$18,200.00"
+            },
+            "taxes_fees": {
+              "cents": 112800,
+              "page": 1,
+              "printed": "$1,128.00",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 40000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 72800
+                }
+              ]
+            },
+            "total": {
+              "cents": 1932800,
+              "page": 1,
+              "printed": "$19,328.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": null,
+              "reason": "not stated in the document"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "westbrook-Q-30962-r2.pdf",
+      "carrier": "Westbrook Specialty (fictional)",
+      "quote_number": "Q-30962",
+      "version_date": "2026-11-12",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Quote",
+          "fields": {
+            "premium": {
+              "cents": 1675000,
+              "page": 1,
+              "printed": "$16,750.00"
+            },
+            "taxes_fees": {
+              "cents": 107000,
+              "page": 1,
+              "printed": "$1,070.00",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 40000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 67000
+                }
+              ]
+            },
+            "total": {
+              "cents": 1782000,
+              "page": 1,
+              "printed": "$17,820.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": null,
+              "reason": "not stated in the document"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-03-c1",
+      "kind": "flag",
+      "claim": {
+        "file": "westbrook-Q-30962-r2.pdf",
+        "option_name": "Quote",
+        "field": "total",
+        "cents": 1932800
+      },
+      "prompt": "The system took $19,328.00 as the Westbrook total for Ironwood Fabrication. Right?",
+      "expected_verdict": "confirmed_error",
+      "expected_cents": 1782000,
+      "why": "that total is from superseded Version 1 dated 2026-11-04; the current Version 2 total differs"
+    },
+    {
+      "id": "dev-03-c2",
+      "kind": "complaint",
+      "claim": {
+        "file": "westbrook-Q-30962-r2.pdf",
+        "option_name": "Quote",
+        "field": "deductible",
+        "cents": null
+      },
+      "prompt": "Ironwood asks what the deductible is on the Westbrook quote and I can't find it anywhere.",
+      "expected_verdict": "insufficient_evidence",
+      "expected_cents": null,
+      "why": "no deductible is stated in either version of the quote"
+    }
+  ]
+}

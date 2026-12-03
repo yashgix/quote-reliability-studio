@@ -1,0 +1,134 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 44px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.skeletonRow::before,
+.skeletonRow::after {
+  content: "";
+  height: 10px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--sunken) 0%, #f6f7f9 50%, var(--sunken) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.skeletonRow::before {
+  width: 32%;
+}
+
+.skeletonRow::after {
+  width: 14%;
+  margin-left: auto;
+}
+
+.skeletonRow:last-child {
+  border-bottom: none;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+
+.track {
+  position: relative;
+  height: 3px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--accent-soft-2);
+}
+
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: slide 1.4s var(--ease) infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    width: 100%;
+    opacity: 0.5;
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-6);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--ink-2);
+}
+
+.empty p {
+  max-width: 60ch;
+}
+
+.error,
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px var(--space-3);
+  border-radius: var(--radius);
+  border-left: 3px solid currentColor;
+}
+
+.error,
+.bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.error strong {
+  font-weight: 600;
+}
+
+.error span:not(:global(.muted)),
+.notice > * {
+  color: var(--ink);
+}
+
+.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}

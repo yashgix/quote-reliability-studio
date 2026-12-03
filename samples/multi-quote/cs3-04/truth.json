@@ -1,0 +1,102 @@
+{
+ "packet_id": "cs3-04",
+ "layout": "sectioned package form",
+ "description": "One package quote with separate CGL, Liquor, Cyber and Umbrella sections, each with its own limits and premium. The CGL section prints its own total, and a separate package total covers all four sections. Cyber also prints a retention.",
+ "traps": [
+  "multiple_sections",
+  "package_total_vs_section_total",
+  "coverage_qualifiers",
+  "other_section_retention"
+ ],
+ "documents": [
+  {
+   "file": "SV-PKG-31877.pdf",
+   "carrier": "Summit Vale Specialty (fictional)",
+   "quote_number": "SV-PKG-31877",
+   "version_date": "2026-03-18",
+   "superseded": false,
+   "identity": "standalone",
+   "identity_note": "",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Restaurant Package",
+     "fields": {
+      "premium": {
+       "cents": 920000,
+       "page": 1,
+       "printed": "$9,200.00"
+      },
+      "taxes_fees": {
+       "cents": 66400,
+       "page": 1,
+       "printed": "$250.00",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "Surplus Lines Tax",
+         "cents": 41400
+        }
+       ]
+      },
+      "total": {
+       "cents": 986400,
+       "page": 1,
+       "printed": "$9,864.00"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 250000,
+       "page": 1,
+       "printed": "$2,500"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "investigation_cases": [
+  {
+   "id": "cs3-04-c1",
+   "kind": "complaint",
+   "claim": {
+    "file": "SV-PKG-31877.pdf",
+    "option_name": "Restaurant Package",
+    "field": "total",
+    "cents": 1669380
+   },
+   "prompt": "The CGL total recorded for the Copper Kettle quote is $16,693.80, but that seems to include liquor, cyber and umbrella. Section 1 shows $9,864.00.",
+   "expected_verdict": "confirmed_error",
+   "expected_cents": 986400,
+   "ambiguous_question": false,
+   "why": "Section 1 Total prints $9,864.00 for CGL only. $16,693.80 is the Package Total Due across all four sections."
+  },
+  {
+   "id": "cs3-04-c2",
+   "kind": "flag",
+   "claim": {
+    "file": "SV-PKG-31877.pdf",
+    "option_name": "Restaurant Package",
+    "field": "general_aggregate",
+    "cents": 200000000
+   },
+   "prompt": "Cyber aggregate is only $250,000 on this quote. Is the recorded general aggregate of $2,000,000 wrong?",
+   "expected_verdict": "no_error",
+   "expected_cents": 200000000,
+   "ambiguous_question": false,
+   "why": "Section 1 prints a CGL General Aggregate of $2,000,000. The $250,000 is the Cyber Liability Aggregate, a different coverage part."
+  }
+ ]
+}

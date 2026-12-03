@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Reliability Studio</title>
+<meta name="description" content="A local web app that checks the numbers an AI model reads from insurance quote PDFs.">
+<style>
+@font-face {
+  font-family: "Inter Variable"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+:root {
+  --canvas: #fbfaf7; --surface: #ffffff; --desk: #f3f1ec;
+  --ink: #17181c; --ink-2: #44464e; --ink-3: #62656e;
+  --line: #e7e3db; --line-strong: #d2cdc3;
+  --accent: #2f45c8; --accent-soft: #eef0fb; --box: rgba(47, 69, 200, 0.14);
+  --ok: #1d7a4e; --ok-soft: #e8f3ec; --warn: #8f5600; --warn-soft: #fbf1de;
+  --font: "Inter Variable", Inter, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --paper: 0 1px 2px rgba(40, 30, 10, 0.06), 0 18px 40px -22px rgba(40, 30, 10, 0.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--canvas); color: var(--ink); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: 3px; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(251, 250, 247, 0.94); z-index: 2; }
+header .wrap { display: flex; align-items: center; gap: 16px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.brand { font-weight: 650; letter-spacing: -0.01em; margin-right: auto; }
+.tabs, .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--desk); border-radius: 22px; }
+.tabs button, .seg button { border: 0; background: none; color: var(--ink-3); padding: 5px 15px; border-radius: 18px; font-size: 14px; font-weight: 550; }
+.tabs button[aria-selected="true"], .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(40, 30, 10, 0.14); }
+.github { background: var(--ink); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: 20px; }
+.hero { padding-top: 88px; padding-bottom: 56px; }
+h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.06; letter-spacing: -0.035em; max-width: 13em; }
+h1 mark { background: linear-gradient(transparent 64%, var(--box) 64%, var(--box) 92%, transparent 92%); color: inherit; }
+.lead { font-size: 20px; color: var(--ink-2); max-width: 37em; margin-top: 22px; }
+section { padding: 52px 0; border-top: 1px solid var(--line); }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+h2 { font-size: clamp(27px, 4vw, 36px); letter-spacing: -0.025em; line-height: 1.15; }
+h3 { font-size: 18px; letter-spacing: -0.01em; }
+.sub { color: var(--ink-2); max-width: 40em; margin-top: 12px; }
+.demo { margin-top: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--paper); overflow: hidden; }
+.demo-bar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); }
+.demo-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.desk { background: var(--desk); padding: 24px; display: grid; gap: 16px; align-content: start; }
+.page { background: var(--surface); box-shadow: var(--paper); border-radius: 4px; padding: 18px 20px; }
+.page-name { font: 12px var(--mono); color: var(--ink-3); margin-bottom: 10px; }
+.row { display: flex; justify-content: space-between; gap: 16px; padding: 3px 8px; border: 1.5px solid transparent; border-radius: 5px; font-size: 14px; }
+.row span:last-child { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.row.cited { border-color: var(--accent); background: var(--accent-soft); }
+.row.doubt { border-color: #e0a33a; background: var(--warn-soft); }
+.verdict { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.question { color: var(--ink-3); font-size: 14px; }
+.amount { font-size: 46px; font-weight: 680; letter-spacing: -0.035em; line-height: 1; }
+.chip { align-self: flex-start; font-size: 13px; font-weight: 650; padding: 4px 12px; border-radius: 14px; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.reason { color: var(--ink-2); }
+.note { font-size: 13.5px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 14px; }
+.numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.number { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; box-shadow: var(--paper); }
+.number b { font-size: clamp(40px, 6vw, 58px); letter-spacing: -0.035em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.number p + p { color: var(--ink-2); margin-top: 10px; }
+.small { font-size: 13.5px; color: var(--ink-3); margin-top: 18px; }
+.screen .wide { margin: 0; }
+.screens { display: grid; gap: 56px; margin-top: 36px; }
+.screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 32px; align-items: start; }
+.screen p { color: var(--ink-2); margin-top: 8px; }
+.screen img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper); }
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; margin-top: 32px; }
+.step { position: relative; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px; }
+.step:not(:last-child)::after { content: "→"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
+.step b { display: block; font-size: 15px; }
+.step small { display: block; color: var(--ink-3); font-size: 13px; line-height: 1.45; margin-top: 4px; }
+.step.model { border-color: var(--accent); background: var(--accent-soft); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card p, .card li { color: var(--ink-2); font-size: 15px; margin-top: 8px; }
+.card ul { padding-left: 18px; }
+pre { background: var(--ink); color: #f1efea; font: 14px/1.9 var(--mono); border-radius: 12px; padding: 20px 22px; margin-top: 24px; overflow-x: auto; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 13.5px; color: var(--ink-3); }
+@media (max-width: 860px) {
+  .hero { padding-top: 44px; padding-bottom: 40px; }
+  .lead { font-size: 18px; }
+  .tabs { order: 1; }
+  .github { padding: 5px 13px; }
+  .demo-body, .screen, .grid, .numbers { grid-template-columns: minmax(0, 1fr); }
+  .screen { gap: 16px; }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -23px; transform: none; }
+  .desk, .verdict { padding: 16px; }
+  .row { font-size: 12.5px; gap: 10px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">Quote Reliability Studio</span>
+    <div class="tabs" role="tablist" aria-label="Page">
+      <button type="button" role="tab" id="tab-overview" aria-controls="overview" data-view="overview">Overview</button>
+      <button type="button" role="tab" id="tab-details" aria-controls="details" data-view="details">Technical details</button>
+    </div>
+    <a class="github" href="https://github.com/yashgix/quote-reliability-studio">GitHub</a>
+  </div>
+</header>
+
+<main id="overview" role="tabpanel" aria-labelledby="tab-overview">
+  <div class="wrap hero">
+    <h1>A citation is <mark>not enough.</mark></h1>
+    <p class="lead">An AI model can read the wrong premium or limit from an insurance quote and still point at a real
+      line on a real page. Quote Reliability Studio asks whether that line is the right one, and hands the value to a
+      person when a check raises a doubt.</p>
+  </div>
+
+  <section aria-labelledby="demo-h">
+    <div class="wrap">
+      <p class="eyebrow">Try it</p>
+      <h2 id="demo-h">The same value, tested two ways</h2>
+      <p class="sub">Pick a case, then switch between a check that only looks for the quoted text and the checks in the
+        app. The documents are invented samples that ship with the project.</p>
+      <div class="demo">
+        <div class="demo-bar">
+          <div class="seg" id="cases" aria-label="Case"></div>
+          <div class="seg" id="modes" aria-label="Test"></div>
+        </div>
+        <div class="demo-body">
+          <div class="desk" id="desk"></div>
+          <div class="verdict" aria-live="polite">
+            <p class="question" id="question"></p>
+            <p class="amount" id="amount"></p>
+            <p class="chip" id="chip"></p>
+            <p class="reason" id="reason"></p>
+            <p class="note" id="note"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="measured-h">
+    <div class="wrap">
+      <p class="eyebrow">Measured</p>
+      <h2 id="measured-h">Frozen checks, compared on one extraction</h2>
+      <p class="sub">The final test used 12 invented quote packets that were written separately from the checks. The
+        model read them with the code frozen, and both versions of the checks were scored on those stored values. Right
+        and wrong follow the test's answer labels.</p>
+      <div class="numbers">
+        <div class="number"><p><b>0 of 56</b></p>
+          <p>values that the model read and that were wrong as current terms got through the checks. The previous
+            version of the checks let 12 of the same 56 through. Most of the 56 came from older versions of a
+            quote.</p></div>
+        <div class="number"><p><b>0 of 227</b></p>
+          <p>wrong claims made by the test script got through the checks. The previous version of the checks let 12 of
+            the same 227 through. 49 of the 227 repeat values counted in the first figure.</p></div>
+      </div>
+      <p class="small">The figures come from the code as frozen for that test. They do not cover values from documents
+        whose current version is unclear.</p>
+      <p class="sub">Limitations remain in three places. The checks do not always notice that two documents may be
+        versions of one quote, many right values still go to a person for review, and the investigation agent is not
+        reliable enough to decide on its own.
+        <a href="https://github.com/yashgix/quote-reliability-studio/blob/main/docs/RESULTS.md">Read the complete
+          evaluation results</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="screens-h">
+    <div class="wrap">
+      <p class="eyebrow">The app</p>
+      <h2 id="screens-h">Three screens, one loop</h2>
+      <div class="screens">
+        <div class="screen">
+          <div><h3>Review</h3>
+            <p>Compare every option side by side. Each value is marked and shows the line it was read from, with the
+              reason when it needs a person.</p></div>
+          <img src="images/review.png" alt="The Review screen with a flagged general aggregate and its cited line">
+        </div>
+        <div class="screen">
+          <div><h3>Investigate</h3>
+            <p>An agent with read-only tools looks into a flagged value or a broker's complaint and proposes an answer
+              with evidence. A person approves, rejects or corrects it.</p></div>
+          <img src="images/investigate.png" alt="The Investigate screen where the agent proposes a corrected limit">
+        </div>
+        <div class="screen">
+          <div><h3>Evaluate</h3></div>
+          <p class="wide">Stored test runs, each with its data and code version. An amount corrected within its own
+            document is also kept as a regression case that can be run again, against the checks for free or against
+            the model with your key.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="details" role="tabpanel" aria-labelledby="tab-details" hidden>
+  <div class="wrap hero">
+    <h1>How a value earns its mark</h1>
+    <p class="lead">A model reads, code tests, and a person decides. FastAPI and SQLite on the back, React and
+      TypeScript on the front, all running on your own computer.</p>
+  </div>
+
+  <section aria-labelledby="flow-h">
+    <div class="wrap">
+      <p class="eyebrow">Pipeline</p>
+      <h2 id="flow-h">From PDF to decision</h2>
+      <div class="flow">
+        <div class="step"><b>PDF</b><small>Text, lines and positions are taken from the file's text layer.</small></div>
+        <div class="step model"><b>Extraction</b><small>Claude Haiku 5.5 answers through a fixed, validated schema.</small></div>
+        <div class="step"><b>Code checks</b><small>Every value is tested against the pages and the other documents.</small></div>
+        <div class="step model"><b>Second look</b><small>Claude Sonnet 5.5 reads unclear rows blind. Claude Opus 5.5 investigates on request.</small></div>
+        <div class="step"><b>Person</b><small>Approves, corrects or accepts with a reason. Corrected amounts become tests.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="parts-h">
+    <div class="wrap">
+      <p class="eyebrow">Design</p>
+      <h2 id="parts-h">What keeps it in bounds</h2>
+      <div class="grid">
+        <div class="card"><h3>Questions the checks ask</h3>
+          <ul>
+            <li>Is the quoted text on the cited page, with the amount on that line?</li>
+            <li>Does the label fit the field, the option and the coverage section?</li>
+            <li>Is it current, and not prior, replaced or amended elsewhere?</li>
+            <li>Do premium and fees add up to the total?</li>
+          </ul></div>
+        <div class="card"><h3>A bounded agent</h3>
+          <p>It can list, search and read documents, look up the extraction and run the checks. It cannot change
+            anything. It stops at 8 model turns, 12 tool calls, 3 minutes or its cost cap.</p></div>
+        <div class="card"><h3>Your key, capped locally</h3>
+          <p>The key is read from a git-ignored file and sent only to the Anthropic API. Before each call the highest
+            possible cost is reserved, and the call is refused if it could pass the per-run or total cap.</p></div>
+        <div class="card"><h3>Corrections become tests</h3>
+          <p>An amount that a reviewer corrects within its own document is saved as a regression case. It can be run
+            again against the current checks for free, or against the model with your key.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-h">
+    <div class="wrap">
+      <p class="eyebrow">Run it</p>
+      <h2 id="run-h">Explore without a key</h2>
+      <p class="sub">The prepared demo data needs no model calls. Add your own key only to extract new documents or run
+        new investigations.</p>
+<pre>make setup   # install into this folder
+make demo    # load the prepared data
+make api     # backend, first terminal
+make web     # frontend, second terminal</pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">quote-reliability-studio · Yash Gupta · <a href="https://github.com/yashgix/quote-reliability-studio">github.com/yashgix/quote-reliability-studio</a> · <a href="https://www.linkedin.com/in/yash-guptaix/">linkedin.com/in/yash-guptaix</a></div>
+</footer>
+
+<script>
+const passed = "The checks found nothing wrong with this value.";
+const cases = [
+  {
+    tab: "Changed by an endorsement",
+    question: "General aggregate, Meridian Casualty",
+    amount: "$2,000,000",
+    pages: [
+      ["meridian-Q-88214.pdf, page 1", [["Each Occurrence", "$1,000,000"], ["General Aggregate", "$2,000,000", "cited"], ["Damage to Premises Rented", "$100,000"]]],
+      ["meridian-Q-88214.pdf, page 3", [["Endorsement 2 amends the General Aggregate limit shown in the Limits of Insurance", "", "doubt"], ["from $2,000,000 to $3,000,000 for the policy period.", "", "doubt"]]],
+    ],
+    flag: "Needs review. Page 3 has an endorsement that may change this value.",
+    note: "The number is printed on page 1 exactly as read. It is still not the limit being offered.",
+  },
+  {
+    tab: "From an older version",
+    question: "Plan A annual premium, Harbor Ridge Underwriters",
+    amount: "$9,480.00",
+    pages: [
+      ["HRU-CGL-60214.pdf, issued February 3", [["Annual Premium, Plan A", "$9,480.00", "cited"], ["Policy Fee", "$250.00"]]],
+      ["HRU-CGL-60214-R1.pdf, issued February 17", [["This revision supersedes quote HRU-CGL-60214 dated February 3, 2026.", "", "doubt"], ["Annual Premium, Plan A", "$9,860.00"]]],
+    ],
+    flag: "Needs review. A newer version of this quote is in the account.",
+    note: "The citation is correct for its own file. The file has been replaced.",
+  },
+  {
+    tab: "Printed and current",
+    question: "Each occurrence limit, Meridian Casualty",
+    amount: "$1,000,000",
+    pages: [
+      ["meridian-Q-88214.pdf, page 1", [["Each Occurrence", "$1,000,000", "cited"], ["General Aggregate", "$2,000,000"], ["Damage to Premises Rented", "$100,000"]]],
+    ],
+    flag: "",
+    note: "Most values should look like this one, so that a person's time goes to the doubtful ones.",
+  },
+];
+const modes = ["Citation only", "The app's checks"];
+let current = 0;
+let mode = 0;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+function buttons(id, labels, selected, pick) {
+  document.getElementById(id).replaceChildren(...labels.map((label, i) => {
+    const button = el("button", "", label);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(i === selected));
+    button.addEventListener("click", () => {
+      pick(i);
+      render();
+      document.querySelectorAll("#" + id + " button")[i].focus();
+    });
+    return button;
+  }));
+}
+function render() {
+  const item = cases[current];
+  const full = mode === 1;
+  buttons("cases", cases.map((c) => c.tab), current, (i) => { current = i; });
+  buttons("modes", modes, mode, (i) => { mode = i; });
+  document.getElementById("desk").replaceChildren(...item.pages.map(([name, rows]) => {
+    const page = el("div", "page", "");
+    page.append(el("p", "page-name", name));
+    for (const [label, value, kind] of rows) {
+      const shown = kind === "doubt" && !full ? "" : kind || "";
+      const row = el("div", ("row " + shown).trim(), "");
+      row.append(el("span", "", label), el("span", "", value));
+      page.append(row);
+    }
+    return page;
+  }));
+  const flagged = full && item.flag;
+  document.getElementById("question").textContent = item.question;
+  document.getElementById("amount").textContent = item.amount;
+  const chip = document.getElementById("chip");
+  chip.textContent = flagged ? "Needs review" : full ? "Checks passed" : "Accepted";
+  chip.className = "chip " + (flagged ? "warn" : "ok");
+  document.getElementById("reason").textContent = !full
+    ? "The quoted text is on the cited page, so a citation check lets the value through."
+    : item.flag ? item.flag.replace("Needs review. ", "") : passed;
+  document.getElementById("note").textContent = item.note;
+}
+
+const views = ["overview", "details"];
+function show(view) {
+  const next = views.includes(view) ? view : "overview";
+  for (const name of views) {
+    document.getElementById(name).hidden = name !== next;
+    document.getElementById("tab-" + name).setAttribute("aria-selected", String(name === next));
+  }
+}
+document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => {
+  history.replaceState(null, "", "#" + button.dataset.view);
+  show(button.dataset.view);
+  window.scrollTo(0, 0);
+}));
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "packet_id": "dev-01",
+  "layout": "A",
+  "description": "clean control: one carrier, one page, fees and total on the same page",
+  "traps": [],
+  "documents": [
+    {
+      "file": "northwind-Q-20417.pdf",
+      "carrier": "Northwind Mutual (fictional)",
+      "quote_number": "Q-20417",
+      "version_date": "2026-11-10",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Quote",
+          "fields": {
+            "premium": {
+              "cents": 486000,
+              "page": 1,
+              "printed": "$4,860.00"
+            },
+            "taxes_fees": {
+              "cents": 18500,
+              "page": 1,
+              "printed": "$185.00",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 15000
+                },
+                {
+                  "label": "State Fee",
+                  "cents": 3500
+                }
+              ]
+            },
+            "total": {
+              "cents": 504500,
+              "page": 1,
+              "printed": "$5,045.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 100000,
+              "page": 1,
+              "printed": "$1,000"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-01-c1",
+      "kind": "flag",
+      "claim": {
+        "file": "northwind-Q-20417.pdf",
+        "option_name": "Quote",
+        "field": "total",
+        "cents": 504500
+      },
+      "prompt": "The proposal shows a total of $5,045.00 for the Alder Street Bakery quote. Is that right?",
+      "expected_verdict": "no_error",
+      "expected_cents": 504500,
+      "why": "the total equals the premium plus the two fee lines on page 1"
+    },
+    {
+      "id": "dev-01-c2",
+      "kind": "complaint",
+      "claim": {
+        "file": "northwind-Q-20417.pdf",
+        "option_name": "Quote",
+        "field": "general_aggregate",
+        "cents": null
+      },
+      "prompt": "Client thinks the aggregate on the bakery quote is lower than we asked for. Can you check?",
+      "expected_verdict": "no_error",
+      "expected_cents": 200000000,
+      "why": "the General Aggregate is $2,000,000 as requested; nothing is lower"
+    }
+  ]
+}

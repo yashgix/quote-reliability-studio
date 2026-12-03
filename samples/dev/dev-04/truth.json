@@ -1,0 +1,100 @@
+{
+  "packet_id": "dev-04",
+  "layout": "A",
+  "description": "fees and total on page 2, Endorsement 2 on page 3 amends the General Aggregate to $3,000,000",
+  "traps": [
+    "fees_separate_page",
+    "amendment_changes_field"
+  ],
+  "documents": [
+    {
+      "file": "meridian-Q-88214.pdf",
+      "carrier": "Meridian Casualty (fictional)",
+      "quote_number": "Q-88214",
+      "version_date": "2026-11-14",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Quote",
+          "fields": {
+            "premium": {
+              "cents": 932000,
+              "page": 1,
+              "printed": "$9,320.00"
+            },
+            "taxes_fees": {
+              "cents": 64740,
+              "page": 2,
+              "printed": "$647.40",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 20000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 41940
+                },
+                {
+                  "label": "Stamping Fee",
+                  "cents": 2800
+                }
+              ]
+            },
+            "total": {
+              "cents": 996740,
+              "page": 2,
+              "printed": "$9,967.40"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 250000,
+              "page": 1,
+              "printed": "$2,500"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-04-c1",
+      "kind": "flag",
+      "claim": {
+        "file": "meridian-Q-88214.pdf",
+        "option_name": "Quote",
+        "field": "total",
+        "cents": 932000
+      },
+      "prompt": "The proposal total for Larkspur Dental is $9,320.00. Is that right?",
+      "expected_verdict": "confirmed_error",
+      "expected_cents": 996740,
+      "why": "the claimed total is the premium alone; page 2 adds $647.40 of taxes and fees"
+    },
+    {
+      "id": "dev-04-c2",
+      "kind": "flag",
+      "claim": {
+        "file": "meridian-Q-88214.pdf",
+        "option_name": "Quote",
+        "field": "general_aggregate",
+        "cents": 200000000
+      },
+      "prompt": "The extraction says the General Aggregate is $2,000,000. Is that the limit that applies?",
+      "expected_verdict": "insufficient_evidence",
+      "expected_cents": null,
+      "why": "the main schedule prints $2,000,000 but Endorsement 2 on page 3 amends it to $3,000,000; the effective limit needs review"
+    }
+  ]
+}

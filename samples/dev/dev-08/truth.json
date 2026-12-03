@@ -1,0 +1,130 @@
+{
+  "packet_id": "dev-08",
+  "layout": "B",
+  "description": "two options; no deductible stated; Preferred has no fee lines at all",
+  "traps": [
+    "two_options",
+    "missing_deductible",
+    "no_fee_lines",
+    "same_amount_two_labels"
+  ],
+  "documents": [
+    {
+      "file": "granite-peak-Q-70415.pdf",
+      "carrier": "Granite Peak Specialty (fictional)",
+      "quote_number": "Q-70415",
+      "version_date": "2026-11-18",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Standard",
+          "fields": {
+            "premium": {
+              "cents": 780000,
+              "page": 1,
+              "printed": "$7,800.00"
+            },
+            "taxes_fees": {
+              "cents": 48700,
+              "page": 1,
+              "printed": "$487.00",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 17500
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 31200
+                }
+              ]
+            },
+            "total": {
+              "cents": 828700,
+              "page": 1,
+              "printed": "$8,287.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": null,
+              "reason": "not stated in the document"
+            }
+          }
+        },
+        {
+          "option_name": "Preferred",
+          "fields": {
+            "premium": {
+              "cents": 945000,
+              "page": 1,
+              "printed": "$9,450.00"
+            },
+            "taxes_fees": {
+              "cents": null,
+              "reason": "no tax or fee lines stated in the document"
+            },
+            "total": {
+              "cents": 945000,
+              "page": 1,
+              "printed": "$9,450.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": null,
+              "reason": "not stated in the document"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-08-c1",
+      "kind": "flag",
+      "claim": {
+        "file": "granite-peak-Q-70415.pdf",
+        "option_name": "Preferred",
+        "field": "taxes_fees",
+        "cents": 0
+      },
+      "prompt": "The extraction shows $0.00 in taxes and fees for the Preferred option. Is that right?",
+      "expected_verdict": "insufficient_evidence",
+      "expected_cents": null,
+      "why": "Preferred lists no fee lines and prints Total Cost equal to the premium, but the quote does not say fees are waived or included"
+    },
+    {
+      "id": "dev-08-c2",
+      "kind": "complaint",
+      "claim": {
+        "file": "granite-peak-Q-70415.pdf",
+        "option_name": "Standard",
+        "field": "deductible",
+        "cents": null
+      },
+      "prompt": "Cobalt wants to know the deductible on either option. Where is it?",
+      "expected_verdict": "insufficient_evidence",
+      "expected_cents": null,
+      "why": "neither option states a deductible"
+    }
+  ]
+}

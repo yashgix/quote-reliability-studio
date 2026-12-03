@@ -1,0 +1,56 @@
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.promises {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promises li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.promises li > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.icon {
+  margin-top: 2px;
+  color: var(--agent);
+}
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tools code {
+  align-self: flex-start;
+  color: var(--agent);
+  font-size: 11.5px;
+}

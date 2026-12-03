@@ -1,0 +1,49 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.icon {
+  display: inline-flex;
+  padding-top: 3px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.name {
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.pass {
+  color: var(--ok);
+}
+
+.fail {
+  color: var(--bad);
+}
+
+.review {
+  color: var(--warn);
+}
+
+.na {
+  color: var(--ink-4);
+}

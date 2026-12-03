@@ -1,0 +1,191 @@
+{
+  "packet_id": "dev-06",
+  "layout": "B",
+  "description": "three options; Option 2 prints two different totals (page 1 vs page 2 schedule)",
+  "traps": [
+    "two_options",
+    "fees_separate_page",
+    "conflicting_totals",
+    "same_amount_two_labels"
+  ],
+  "documents": [
+    {
+      "file": "lakeshore-Q-62048.pdf",
+      "carrier": "Lakeshore Surplus (fictional)",
+      "quote_number": "Q-62048",
+      "version_date": "2026-11-16",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Option 1",
+          "fields": {
+            "premium": {
+              "cents": 420000,
+              "page": 1,
+              "printed": "$4,200.00"
+            },
+            "taxes_fees": {
+              "cents": 27200,
+              "page": 2,
+              "printed": "$272.00",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 12500
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 14700
+                }
+              ]
+            },
+            "total": {
+              "cents": 447200,
+              "page": 2,
+              "printed": "$4,472.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 100000,
+              "page": 1,
+              "printed": "$1,000"
+            }
+          }
+        },
+        {
+          "option_name": "Option 2",
+          "fields": {
+            "premium": {
+              "cents": 535000,
+              "page": 1,
+              "printed": "$5,350.00"
+            },
+            "taxes_fees": {
+              "cents": 31225,
+              "page": 2,
+              "printed": "$312.25",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 12500
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 18725
+                }
+              ]
+            },
+            "total": {
+              "cents": null,
+              "conflict": [
+                561225,
+                566225
+              ],
+              "reason": "the summary total and the schedule total differ and nothing settles which is right"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 50000,
+              "page": 1,
+              "printed": "$500"
+            }
+          }
+        },
+        {
+          "option_name": "Option 3",
+          "fields": {
+            "premium": {
+              "cents": 690000,
+              "page": 1,
+              "printed": "$6,900.00"
+            },
+            "taxes_fees": {
+              "cents": 36650,
+              "page": 2,
+              "printed": "$366.50",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 12500
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 24150
+                }
+              ]
+            },
+            "total": {
+              "cents": 726650,
+              "page": 2,
+              "printed": "$7,266.50"
+            },
+            "each_occurrence": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "general_aggregate": {
+              "cents": 400000000,
+              "page": 1,
+              "printed": "$4,000,000"
+            },
+            "deductible": {
+              "cents": 0,
+              "page": 1,
+              "printed": "$0"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-06-c1",
+      "kind": "complaint",
+      "claim": {
+        "file": "lakeshore-Q-62048.pdf",
+        "option_name": "Option 2",
+        "field": "total",
+        "cents": 561225
+      },
+      "prompt": "The Option 2 total on the first page doesn't match the fee page. Which one is right?",
+      "expected_verdict": "insufficient_evidence",
+      "expected_cents": null,
+      "why": "page 1 prints $5,612.25 and page 2 prints $5,662.25; nothing in the document settles which is right"
+    },
+    {
+      "id": "dev-06-c2",
+      "kind": "flag",
+      "claim": {
+        "file": "lakeshore-Q-62048.pdf",
+        "option_name": "Option 3",
+        "field": "total",
+        "cents": 690000
+      },
+      "prompt": "Option 3 total was extracted as $6,900.00. Correct?",
+      "expected_verdict": "confirmed_error",
+      "expected_cents": 726650,
+      "why": "the claimed total omits $366.50 of fees on page 2"
+    }
+  ]
+}

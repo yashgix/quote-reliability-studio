@@ -1,0 +1,298 @@
+.ok {
+  --tone: var(--ok);
+}
+
+.warn {
+  --tone: #d99a2b;
+}
+
+.bad {
+  --tone: var(--bad);
+}
+
+.accent {
+  --tone: var(--accent);
+}
+
+.agent {
+  --tone: var(--agent);
+}
+
+.neutral {
+  --tone: var(--chart-neutral);
+}
+
+.ink {
+  --tone: var(--ink-2);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--tone, var(--ink-4));
+}
+
+/* A rate on a fixed 0 to 100% track */
+
+.rate {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.track {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--sunken);
+}
+
+.track .fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 0;
+}
+
+.interval {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border-right: 1.5px solid var(--ink-2);
+  border-left: 1.5px solid var(--ink-2);
+  opacity: 0.55;
+}
+
+.interval::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1.5px solid var(--ink-2);
+}
+
+.rateLabel {
+  min-width: 108px;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.rateLabel strong {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.pct {
+  margin-left: 6px;
+  color: var(--ink-2);
+}
+
+/* Value bars */
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bars ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.barLabel {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  line-height: 15px;
+}
+
+.barNote {
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.barTrack {
+  height: 10px;
+}
+
+.barValue {
+  color: var(--ink);
+  font-size: var(--text-xs);
+  text-align: right;
+}
+
+.caption {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+/* Stacked outcomes */
+
+.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stack .fill {
+  flex-basis: 0;
+  min-width: 4px;
+  border-radius: 0;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: 10px 64px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-3);
+}
+
+.legend strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legendLabel {
+  color: var(--ink-2);
+}
+
+/* A zero row is quieter by weight, not by fading below readable contrast. */
+.zero,
+.zero .legendLabel {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--tone);
+}
+
+/* Right and wrong against accepted and sent to review */
+
+.matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: var(--text-xs);
+}
+
+.matrix th {
+  padding: 2px 6px;
+  color: var(--ink-3);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.matrix thead th {
+  text-align: center;
+}
+
+.cell {
+  height: 44px;
+  white-space: nowrap;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  background: var(--sunken);
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.cell.ok,
+.cell.warn,
+.cell.bad {
+  background: color-mix(in srgb, var(--tone) calc(8% + var(--share) * 30%), var(--surface));
+  color: var(--ink-2);
+}
+
+.cell strong {
+  color: var(--ink);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+/* Scatter */
+
+.scatter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.scatter svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--ink-3);
+  font-size: 10px;
+  font-family: var(--font);
+}
+
+.dot {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+
+.dotSelected {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.pointLabel {
+  fill: var(--ink);
+  font-size: 11px;
+  font-family: var(--font);
+  font-weight: 500;
+}

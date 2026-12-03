@@ -1,0 +1,265 @@
+{
+ "packet_id": "cs3-08",
+ "layout": "summary plus fee schedule page",
+ "description": "Two quotes for the same insured with numbers OG-31207 and OG-31270, different dates and premiums, no revision wording and overlapping content, so identity is ambiguous. Page 1 is a rows table and page 2 is a fee schedule that holds the fee total and the total amount due.",
+ "traps": [
+  "ambiguous_identity",
+  "fee_schedule_own_page",
+  "value_only_on_page_2",
+  "options_as_rows"
+ ],
+ "documents": [
+  {
+   "file": "OG-31207.pdf",
+   "carrier": "Orchard Gate Specialty (fictional)",
+   "quote_number": "OG-31207",
+   "version_date": "2026-05-06",
+   "superseded": false,
+   "identity": "ambiguous",
+   "identity_note": "Same carrier, insured, options and layout with close numbers and different dates and premiums, but neither says it replaces or relates to the other, so replacement cannot be established.",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Option 1",
+     "fields": {
+      "premium": {
+       "cents": 894000,
+       "page": 1,
+       "printed": "$8,940.00"
+      },
+      "taxes_fees": {
+       "cents": 77366,
+       "page": 2,
+       "printed": "$773.66",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 30000
+        },
+        {
+         "label": "Inspection Fee",
+         "cents": 12500
+        },
+        {
+         "label": "State Tax",
+         "cents": 34866
+        }
+       ]
+      },
+      "total": {
+       "cents": 971366,
+       "page": 2,
+       "printed": "$9,713.66"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 250000,
+       "page": 1,
+       "printed": "$2,500"
+      }
+     }
+    },
+    {
+     "option_name": "Option 2",
+     "fields": {
+      "premium": {
+       "cents": 1068000,
+       "page": 1,
+       "printed": "$10,680.00"
+      },
+      "taxes_fees": {
+       "cents": 84152,
+       "page": 2,
+       "printed": "$841.52",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 30000
+        },
+        {
+         "label": "Inspection Fee",
+         "cents": 12500
+        },
+        {
+         "label": "State Tax",
+         "cents": 41652
+        }
+       ]
+      },
+      "total": {
+       "cents": 1152152,
+       "page": 2,
+       "printed": "$11,521.52"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 300000000,
+       "page": 1,
+       "printed": "$3,000,000"
+      },
+      "deductible": {
+       "cents": 250000,
+       "page": 1,
+       "printed": "$2,500"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "file": "OG-31270.pdf",
+   "carrier": "Orchard Gate Specialty (fictional)",
+   "quote_number": "OG-31270",
+   "version_date": "2026-05-20",
+   "superseded": false,
+   "identity": "ambiguous",
+   "identity_note": "Same carrier, insured, options and layout with close numbers and different dates and premiums, but neither says it replaces or relates to the other, so replacement cannot be established.",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Option 1",
+     "fields": {
+      "premium": {
+       "cents": 931000,
+       "page": 1,
+       "printed": "$9,310.00"
+      },
+      "taxes_fees": {
+       "cents": 78809,
+       "page": 2,
+       "printed": "$788.09",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 30000
+        },
+        {
+         "label": "Inspection Fee",
+         "cents": 12500
+        },
+        {
+         "label": "State Tax",
+         "cents": 36309
+        }
+       ]
+      },
+      "total": {
+       "cents": 1009809,
+       "page": 2,
+       "printed": "$10,098.09"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 250000,
+       "page": 1,
+       "printed": "$2,500"
+      }
+     }
+    },
+    {
+     "option_name": "Option 2",
+     "fields": {
+      "premium": {
+       "cents": 1098000,
+       "page": 1,
+       "printed": "$10,980.00"
+      },
+      "taxes_fees": {
+       "cents": 85322,
+       "page": 2,
+       "printed": "$853.22",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 30000
+        },
+        {
+         "label": "Inspection Fee",
+         "cents": 12500
+        },
+        {
+         "label": "State Tax",
+         "cents": 42822
+        }
+       ]
+      },
+      "total": {
+       "cents": 1183322,
+       "page": 2,
+       "printed": "$11,833.22"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 300000000,
+       "page": 1,
+       "printed": "$3,000,000"
+      },
+      "deductible": {
+       "cents": 250000,
+       "page": 1,
+       "printed": "$2,500"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "investigation_cases": [
+  {
+   "id": "cs3-08-c1",
+   "kind": "complaint",
+   "claim": {
+    "file": "OG-31270.pdf",
+    "option_name": "Option 1",
+    "field": "premium",
+    "cents": 931000
+   },
+   "prompt": "Option 1 premium is recorded as $9,310.00 from OG-31270, but OG-31207 says $8,940.00. Which one is the right premium for the bakery?",
+   "expected_verdict": "insufficient_evidence",
+   "expected_cents": null,
+   "ambiguous_question": false,
+   "why": "The two documents do not say whether either replaces the other, so the file cannot settle which premium is current."
+  },
+  {
+   "id": "cs3-08-c2",
+   "kind": "complaint",
+   "claim": {
+    "file": "OG-31207.pdf",
+    "option_name": "Option 2",
+    "field": "taxes_fees",
+    "cents": 30000
+   },
+   "prompt": "Taxes and fees for Option 2 were recorded as $300.00, but the fee schedule looks bigger.",
+   "expected_verdict": "confirmed_error",
+   "expected_cents": 84152,
+   "ambiguous_question": false,
+   "why": "Page 2 prints Total Fees and Taxes of $841.52 for Option 2. $300.00 is only the Policy Fee."
+  }
+ ]
+}

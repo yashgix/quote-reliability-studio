@@ -1,0 +1,90 @@
+.sheets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  margin: 0 calc(var(--space-5) * -1);
+  border-radius: var(--radius-lg);
+  background: var(--desk);
+}
+
+.sheet {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-paper);
+}
+
+.quiet {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.where {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  min-width: 0;
+}
+
+.file {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  color: var(--ink-3);
+}
+
+.open {
+  margin-left: auto;
+  height: 28px;
+  color: var(--accent);
+}
+
+.crop {
+  max-width: 620px;
+  overflow-x: auto;
+}
+
+/* The words as selectable text, for screen readers and copying. */
+.quote {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+  line-height: 18px;
+  color: var(--ink-3);
+}
+
+.quote::before {
+  content: "“";
+}
+
+.quote::after {
+  content: "”";
+}
+
+@media (max-width: 640px) {
+  .sheets {
+    margin: 0 calc(var(--gutter) * -1);
+    padding: var(--space-3) var(--gutter);
+    border-radius: 0;
+  }
+  .sheet {
+    padding: var(--space-3);
+  }
+  .open {
+    margin-left: 0;
+  }
+}
+
+.crop > div {
+  box-shadow: 0 0 0 1px var(--line);
+}

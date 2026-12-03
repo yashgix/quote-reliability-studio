@@ -1,0 +1,133 @@
+{
+  "packet_id": "dev-10",
+  "layout": "E",
+  "description": "transposed single-page table, two options as rows; Option 2 deductible cell is blank",
+  "traps": [
+    "transposed_table",
+    "two_options",
+    "missing_deductible"
+  ],
+  "documents": [
+    {
+      "file": "ravenwood-Q-27795.pdf",
+      "carrier": "Ravenwood Casualty (fictional)",
+      "quote_number": "Q-27795",
+      "version_date": "2026-11-20",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Option 1",
+          "fields": {
+            "premium": {
+              "cents": 820000,
+              "page": 1,
+              "printed": "$8,200.00"
+            },
+            "taxes_fees": {
+              "cents": 41000,
+              "page": 1,
+              "printed": "$410.00",
+              "lines": [
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 41000
+                }
+              ]
+            },
+            "total": {
+              "cents": 861000,
+              "page": 1,
+              "printed": "$8,610.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 100000,
+              "page": 1,
+              "printed": "$1,000"
+            }
+          }
+        },
+        {
+          "option_name": "Option 2",
+          "fields": {
+            "premium": {
+              "cents": 960000,
+              "page": 1,
+              "printed": "$9,600.00"
+            },
+            "taxes_fees": {
+              "cents": 48000,
+              "page": 1,
+              "printed": "$480.00",
+              "lines": [
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 48000
+                }
+              ]
+            },
+            "total": {
+              "cents": 1008000,
+              "page": 1,
+              "printed": "$10,080.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": null,
+              "reason": "not stated in the document"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-10-c1",
+      "kind": "flag",
+      "claim": {
+        "file": "ravenwood-Q-27795.pdf",
+        "option_name": "Option 1",
+        "field": "general_aggregate",
+        "cents": 100000000
+      },
+      "prompt": "Option 1 General Aggregate was extracted as $1,000,000. Is that right?",
+      "expected_verdict": "confirmed_error",
+      "expected_cents": 200000000,
+      "why": "$1,000,000 is the Each Occurrence column; the General Aggregate column prints $2,000,000"
+    },
+    {
+      "id": "dev-10-c2",
+      "kind": "flag",
+      "claim": {
+        "file": "ravenwood-Q-27795.pdf",
+        "option_name": "Option 2",
+        "field": "deductible",
+        "cents": 100000
+      },
+      "prompt": "The deductible for Option 2 was read as $1,000. Is that correct?",
+      "expected_verdict": "insufficient_evidence",
+      "expected_cents": null,
+      "why": "the Deductible cell for Option 2 is blank; $1,000 belongs to Option 1"
+    }
+  ]
+}

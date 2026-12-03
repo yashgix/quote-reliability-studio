@@ -1,0 +1,147 @@
+.strip {
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: min(380px, 100%);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-paper);
+}
+
+.superseded {
+  border-style: dashed;
+  background: repeating-linear-gradient(135deg, var(--surface) 0 8px, var(--sunken) 8px 9px);
+}
+
+.ambiguous {
+  border-color: var(--warn);
+}
+
+.thumb {
+  flex: none;
+  width: 44px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.thumb:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft-2);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.superseded .thumb img {
+  opacity: 0.6;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.filename {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 4px;
+}
+
+.problem {
+  margin-top: 2px;
+  color: var(--bad);
+  font-size: var(--text-xs);
+  line-height: 16px;
+}
+
+.state {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.state svg {
+  flex: none;
+  margin-top: 1.5px;
+}
+
+.currentState {
+  color: var(--ok);
+}
+
+.ambiguousState {
+  color: var(--warn);
+}
+
+.supersededState {
+  color: var(--ink-3);
+}
+
+.note {
+  font-size: var(--text-xs);
+  line-height: 16px;
+  color: var(--ink-3);
+}
+
+.note > summary {
+  overflow: hidden;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note p {
+  margin: 2px 0 0;
+}

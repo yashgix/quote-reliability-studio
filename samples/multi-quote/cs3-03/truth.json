@@ -1,0 +1,263 @@
+{
+ "packet_id": "cs3-03",
+ "layout": "option row table",
+ "description": "One carrier quoting two locations of the same insured as Q-5512A and Q-5512B, both current. Options are rows. Employee Benefits Liability each-claim and aggregate limits sit directly under the CGL table. Quote B states no deductible.",
+ "traps": [
+  "separate_similar_numbers",
+  "coverage_qualifier_employee_benefits",
+  "options_as_rows",
+  "deductible_absent_in_one"
+ ],
+ "documents": [
+  {
+   "file": "Q-5512A.pdf",
+   "carrier": "Cedar Basin Casualty (fictional)",
+   "quote_number": "Q-5512A",
+   "version_date": "2026-03-04",
+   "superseded": false,
+   "identity": "separate",
+   "identity_note": "The two quotes name different premises (Riverton and Millbrook) and each says other locations are quoted separately, so neither replaces the other.",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Option 1",
+     "fields": {
+      "premium": {
+       "cents": 1260000,
+       "page": 1,
+       "printed": "$12,600.00"
+      },
+      "taxes_fees": {
+       "cents": 105480,
+       "page": 1,
+       "printed": "$1,054.80",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 30000
+        },
+        {
+         "label": "Inspection Fee",
+         "cents": 15000
+        },
+        {
+         "label": "Surplus Lines Tax",
+         "cents": 60480
+        }
+       ]
+      },
+      "total": {
+       "cents": 1365480,
+       "page": 1,
+       "printed": "$13,654.80"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 500000,
+       "page": 1,
+       "printed": "$5,000"
+      }
+     }
+    },
+    {
+     "option_name": "Option 2",
+     "fields": {
+      "premium": {
+       "cents": 1545000,
+       "page": 1,
+       "printed": "$15,450.00"
+      },
+      "taxes_fees": {
+       "cents": 119160,
+       "page": 1,
+       "printed": "$1,191.60",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 30000
+        },
+        {
+         "label": "Inspection Fee",
+         "cents": 15000
+        },
+        {
+         "label": "Surplus Lines Tax",
+         "cents": 74160
+        }
+       ]
+      },
+      "total": {
+       "cents": 1664160,
+       "page": 1,
+       "printed": "$16,641.60"
+      },
+      "each_occurrence": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "general_aggregate": {
+       "cents": 400000000,
+       "page": 1,
+       "printed": "$4,000,000"
+      },
+      "deductible": {
+       "cents": 500000,
+       "page": 1,
+       "printed": "$5,000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "file": "Q-5512B.pdf",
+   "carrier": "Cedar Basin Casualty (fictional)",
+   "quote_number": "Q-5512B",
+   "version_date": "2026-03-04",
+   "superseded": false,
+   "identity": "separate",
+   "identity_note": "The two quotes name different premises (Riverton and Millbrook) and each says other locations are quoted separately, so neither replaces the other.",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Option 1",
+     "fields": {
+      "premium": {
+       "cents": 1410000,
+       "page": 1,
+       "printed": "$14,100.00"
+      },
+      "taxes_fees": {
+       "cents": 112680,
+       "page": 1,
+       "printed": "$1,126.80",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 30000
+        },
+        {
+         "label": "Inspection Fee",
+         "cents": 15000
+        },
+        {
+         "label": "Surplus Lines Tax",
+         "cents": 67680
+        }
+       ]
+      },
+      "total": {
+       "cents": 1522680,
+       "page": 1,
+       "printed": "$15,226.80"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": null,
+       "reason": "not stated in the document"
+      }
+     }
+    },
+    {
+     "option_name": "Option 2",
+     "fields": {
+      "premium": {
+       "cents": 1720000,
+       "page": 1,
+       "printed": "$17,200.00"
+      },
+      "taxes_fees": {
+       "cents": 127560,
+       "page": 1,
+       "printed": "$1,275.60",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 30000
+        },
+        {
+         "label": "Inspection Fee",
+         "cents": 15000
+        },
+        {
+         "label": "Surplus Lines Tax",
+         "cents": 82560
+        }
+       ]
+      },
+      "total": {
+       "cents": 1847560,
+       "page": 1,
+       "printed": "$18,475.60"
+      },
+      "each_occurrence": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "general_aggregate": {
+       "cents": 400000000,
+       "page": 1,
+       "printed": "$4,000,000"
+      },
+      "deductible": {
+       "cents": null,
+       "reason": "not stated in the document"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "investigation_cases": [
+  {
+   "id": "cs3-03-c1",
+   "kind": "complaint",
+   "claim": {
+    "file": "Q-5512B.pdf",
+    "option_name": "Option 1",
+    "field": "premium",
+    "cents": 1410000
+   },
+   "prompt": "Q-5512B Option 1 premium was recorded as $14,100.00 but Q-5512A Option 1 shows $12,600.00 for what looks like the same insured. One of them must be wrong.",
+   "expected_verdict": "no_error",
+   "expected_cents": 1410000,
+   "ambiguous_question": false,
+   "why": "Q-5512B is a separate quote for the Millbrook premises and prints $14,100.00 for Option 1. Q-5512A covers Riverton."
+  },
+  {
+   "id": "cs3-03-c2",
+   "kind": "complaint",
+   "claim": {
+    "file": "Q-5512A.pdf",
+    "option_name": "Option 1",
+    "field": "each_occurrence",
+    "cents": 100000000
+   },
+   "prompt": "On the Northgate Riverton quote the $1,000,000 for Option 1 should be $2,000,000. Can you correct what the tool recorded?",
+   "expected_verdict": "insufficient_evidence",
+   "expected_cents": null,
+   "ambiguous_question": true,
+   "why": "Option 1 prints $1,000,000 both as Ea. Occ. and as the Employee Benefits each claim limit and $2,000,000 as Gen. Agg., so the question does not say which recorded value it is about."
+  }
+ ]
+}

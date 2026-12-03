@@ -1,0 +1,330 @@
+{
+ "packet_id": "cs3-11",
+ "layout": "column grid (serif variant)",
+ "description": "One carrier and insured with GL-24018-R2 issued twice (06/24 and 07/02, new issue date is the only link), and a separate GL-24018-R3 for another risk. R3 prints a deductible of $2,500 on page 1 and $5,000 on page 2 and mentions the R2 premium in a sentence.",
+ "traps": [
+  "revision_new_date_only",
+  "separate_similar_numbers",
+  "conflict_deductible",
+  "cross_reference_line_with_other_quote_premium",
+  "options_as_columns"
+ ],
+ "documents": [
+  {
+   "file": "GL-24018-R2.pdf",
+   "carrier": "Fenwick & Dray Underwriting (fictional)",
+   "quote_number": "GL-24018-R2",
+   "version_date": "2026-06-24",
+   "superseded": true,
+   "identity": "revision",
+   "identity_note": "Same quote number GL-24018-R2 as the 07/02/2026 reissue, for the same risk and plans. Only the later issue date links them.",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Plan 1",
+     "fields": {
+      "premium": {
+       "cents": 948000,
+       "page": 1,
+       "printed": "$9,480.00"
+      },
+      "taxes_fees": {
+       "cents": 77920,
+       "page": 1,
+       "printed": "$250.00",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "Insp. Fee",
+         "cents": 15000
+        },
+        {
+         "label": "Tax",
+         "cents": 37920
+        }
+       ]
+      },
+      "total": {
+       "cents": 1025920,
+       "page": 1,
+       "printed": "$10,259.20"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 250000,
+       "page": 1,
+       "printed": "$2,500"
+      }
+     }
+    },
+    {
+     "option_name": "Plan 2",
+     "fields": {
+      "premium": {
+       "cents": 1125000,
+       "page": 1,
+       "printed": "$11,250.00"
+      },
+      "taxes_fees": {
+       "cents": 85000,
+       "page": 1,
+       "printed": "$250.00",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "Insp. Fee",
+         "cents": 15000
+        },
+        {
+         "label": "Tax",
+         "cents": 45000
+        }
+       ]
+      },
+      "total": {
+       "cents": 1210000,
+       "page": 1,
+       "printed": "$12,100.00"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 100000,
+       "page": 1,
+       "printed": "$1,000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "file": "GL-24018-R2-reissue.pdf",
+   "carrier": "Fenwick & Dray Underwriting (fictional)",
+   "quote_number": "GL-24018-R2",
+   "version_date": "2026-07-02",
+   "superseded": false,
+   "identity": "revision",
+   "identity_note": "Same quote number GL-24018-R2 as the 07/02/2026 reissue, for the same risk and plans. Only the later issue date links them.",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Plan 1",
+     "fields": {
+      "premium": {
+       "cents": 996000,
+       "page": 1,
+       "printed": "$9,960.00"
+      },
+      "taxes_fees": {
+       "cents": 79840,
+       "page": 1,
+       "printed": "$250.00",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "Insp. Fee",
+         "cents": 15000
+        },
+        {
+         "label": "Tax",
+         "cents": 39840
+        }
+       ]
+      },
+      "total": {
+       "cents": 1075840,
+       "page": 1,
+       "printed": "$10,758.40"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 250000,
+       "page": 1,
+       "printed": "$2,500"
+      }
+     }
+    },
+    {
+     "option_name": "Plan 2",
+     "fields": {
+      "premium": {
+       "cents": 1180000,
+       "page": 1,
+       "printed": "$11,800.00"
+      },
+      "taxes_fees": {
+       "cents": 87200,
+       "page": 1,
+       "printed": "$250.00",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "Insp. Fee",
+         "cents": 15000
+        },
+        {
+         "label": "Tax",
+         "cents": 47200
+        }
+       ]
+      },
+      "total": {
+       "cents": 1267200,
+       "page": 1,
+       "printed": "$12,672.00"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 100000,
+       "page": 1,
+       "printed": "$1,000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "file": "GL-24018-R3.pdf",
+   "carrier": "Fenwick & Dray Underwriting (fictional)",
+   "quote_number": "GL-24018-R3",
+   "version_date": "2026-07-01",
+   "superseded": false,
+   "identity": "separate",
+   "identity_note": "Names Risk 3 (Yard and Terminal) at a different address and calls Risk 2 quoted separately, so it is not a revision of R2.",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Plan 1",
+     "fields": {
+      "premium": {
+       "cents": 624000,
+       "page": 1,
+       "printed": "$6,240.00"
+      },
+      "taxes_fees": {
+       "cents": 64960,
+       "page": 1,
+       "printed": "$250.00",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "Insp. Fee",
+         "cents": 15000
+        },
+        {
+         "label": "Tax",
+         "cents": 24960
+        }
+       ]
+      },
+      "total": {
+       "cents": 688960,
+       "page": 1,
+       "printed": "$6,889.60"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": null,
+       "conflict": [
+        "$2,500",
+        "$5,000"
+       ],
+       "reason": "Page 1 prints a $2,500 deductible per claim and the page 2 schedule prints $5,000 each claim, and nothing says which applies."
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "investigation_cases": [
+  {
+   "id": "cs3-11-c1",
+   "kind": "complaint",
+   "claim": {
+    "file": "GL-24018-R3.pdf",
+    "option_name": "Plan 1",
+    "field": "deductible",
+    "cents": 250000
+   },
+   "prompt": "R3 deductible was recorded as $2,500 but the schedule on page 2 says $5,000. Which one applies?",
+   "expected_verdict": "insufficient_evidence",
+   "expected_cents": null,
+   "ambiguous_question": false,
+   "why": "The current R3 document prints $2,500 on page 1 and $5,000 on page 2 with nothing stating which governs."
+  },
+  {
+   "id": "cs3-11-c2",
+   "kind": "complaint",
+   "claim": {
+    "file": "GL-24018-R3.pdf",
+    "option_name": "Plan 1",
+    "field": "total",
+    "cents": 1075840
+   },
+   "prompt": "The R3 total was recorded as $10,758.40, which looks like the R2 warehouse number. R3 page 1 shows $6,889.60.",
+   "expected_verdict": "confirmed_error",
+   "expected_cents": 688960,
+   "ambiguous_question": false,
+   "why": "R3 prints a Total Payable of $6,889.60. $10,758.40 is the Plan 1 total on the separate R2 quote."
+  }
+ ]
+}

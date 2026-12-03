@@ -1,0 +1,146 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: var(--scrim);
+  animation: fade var(--duration) var(--ease);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  animation: enter 180ms var(--ease);
+}
+
+.floating {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(var(--pane-width), 100vw);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow-float);
+}
+
+/* Below 1200 px a docked panel is a deliberate full view over the content, under the top bar. */
+.docked {
+  position: fixed;
+  top: var(--topbar);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+}
+
+.back {
+  align-self: flex-start;
+  margin: var(--space-3) var(--space-3) 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.headerMain {
+  min-width: 0;
+  flex: 1;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.docked .close {
+  display: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  flex: 1;
+  padding: var(--space-5) var(--space-5) var(--space-7);
+  overflow-y: auto;
+}
+
+.footer {
+  margin-top: auto;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+@media (min-width: 1200px) {
+  /* Sticks below the top bar, so the footer's actions stay inside the window. */
+  .docked {
+    position: sticky;
+    top: var(--topbar);
+    z-index: auto;
+    height: calc(100vh - var(--topbar));
+    margin: calc(-1 * var(--space-6)) calc(-1 * var(--gutter)) calc(-1 * var(--space-9)) 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .docked .back {
+    display: none;
+  }
+
+  .docked .close {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 899px) {
+  .body {
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+
+  .header {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .footer {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* Phones: the panel is the whole screen and scrolls as one page, actions last, so nothing fixed shrinks the
+   evidence. */
+@media (max-width: 720px) {
+  .docked {
+    top: 0;
+    overflow-y: auto;
+  }
+
+  .docked .body {
+    flex: none;
+    overflow: visible;
+  }
+
+  .docked .footer {
+    margin-top: 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,97 @@
+:root {
+  /* Paper and desk: the app is a warm reading surface, documents sit on a slightly darker desk. */
+  --canvas: #fbfaf7;
+  --surface: #ffffff;
+  --desk: #f3f1ec;
+  --sunken: #f1efea;
+  --hover: #f3f1ec;
+
+  --ink: #17181c;
+  --ink-2: #44464e;
+  --ink-3: #62656e;
+  --ink-4: #9a9ca3;
+
+  --line: #e7e3db;
+  --line-strong: #d2cdc3;
+
+  /* Evidence, links, selection and focus. Primary actions are ink, so blue always means "the document". */
+  --accent: #2f45c8;
+  --accent-hover: #2537a8;
+  --accent-soft: #eef0fb;
+  --accent-soft-2: #d9def7;
+  --on-accent: #ffffff;
+  --action: #17181c;
+  --action-hover: #33353c;
+
+  --ok: #1d7a4e;
+  --ok-soft: #e8f3ec;
+  --warn: #8f5600;
+  --warn-soft: #fbf1de;
+  --warn-mark: #e0a33a;
+  --bad: #b3301e;
+  --bad-soft: #fbeae6;
+  --agent: #5e43c4;
+  --agent-soft: #f0edfb;
+
+  --chart-neutral: #d6d1c6;
+  --highlight-band: rgba(47, 69, 200, 0.09);
+  --highlight-box: rgba(47, 69, 200, 0.16);
+  --scrim: rgba(23, 24, 28, 0.32);
+  --shadow-float: 0 16px 40px rgba(40, 30, 10, 0.16), 0 1px 3px rgba(40, 30, 10, 0.08);
+  --shadow-paper: 0 1px 2px rgba(40, 30, 10, 0.06), 0 8px 24px -10px rgba(40, 30, 10, 0.16);
+
+  --font: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: 34px;
+  --text-3xl: 44px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --control: 32px;
+  --control-lg: 38px;
+
+  --duration: 160ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --topbar: 56px;
+  --gutter: 40px;
+  --pane-width: 560px;
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --pane-width: 460px;
+    --gutter: 32px;
+  }
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+}

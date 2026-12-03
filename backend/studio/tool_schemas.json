@@ -1,0 +1,428 @@
+[
+  {
+    "name": "record_quote",
+    "description": "Record what this quote document says. Every value must cite the numbered line it was read from. Use null fields when the document does not state a value or when it states conflicting values; explain in note.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "carrier": {
+          "$ref": "#/$defs/cited"
+        },
+        "quote_number": {
+          "$ref": "#/$defs/cited"
+        },
+        "version_date": {
+          "$ref": "#/$defs/cited"
+        },
+        "options": {
+          "type": "array",
+          "description": "One entry per quote option. A quote with no named options has one entry named as the document names it, or 'Quote'.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "option_name": {
+                "type": "string",
+                "description": "The option's name exactly as printed, e.g. 'Option 2' or 'Enhanced'."
+              },
+              "premium": {
+                "$ref": "#/$defs/cited"
+              },
+              "taxes_fees": {
+                "$ref": "#/$defs/cited",
+                "description": "A printed total of all taxes and fees, if the document prints one. Otherwise null and list the lines in fee_lines."
+              },
+              "fee_lines": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/cited"
+                },
+                "description": "Each tax, fee or surcharge line for this option."
+              },
+              "total": {
+                "$ref": "#/$defs/cited",
+                "description": "The total amount payable, including taxes and fees."
+              },
+              "each_occurrence": {
+                "$ref": "#/$defs/cited"
+              },
+              "general_aggregate": {
+                "$ref": "#/$defs/cited"
+              },
+              "deductible": {
+                "$ref": "#/$defs/cited"
+              }
+            },
+            "required": [
+              "option_name",
+              "premium",
+              "taxes_fees",
+              "fee_lines",
+              "total",
+              "each_occurrence",
+              "general_aggregate",
+              "deductible"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Short notes on anything ambiguous, conflicting, amended or unreadable."
+        }
+      },
+      "required": [
+        "carrier",
+        "quote_number",
+        "version_date",
+        "options",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "cited": {
+          "type": "object",
+          "properties": {
+            "value_text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The value exactly as printed, e.g. '$1,000,000'. Null if not stated or conflicting."
+            },
+            "line_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The id of the line the value was read from, e.g. 'p2L14'."
+            },
+            "quote": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "That line's text, copied exactly."
+            },
+            "label": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The printed label for this value, e.g. 'Policy Fee'."
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Why it is null, or what is uncertain."
+            }
+          },
+          "required": [
+            "value_text",
+            "line_id",
+            "quote",
+            "label",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  {
+    "name": "list_documents",
+    "description": "List the documents in this account: id, filename, page count, extracted carrier, quote number, version date, whether a newer version exists, and option names.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "search_documents",
+    "description": "Find lines containing the query text (case-insensitive; amounts match with or without $ and commas). Returns up to 20 lines with document id, page, line id and text.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "document_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Limit to one document, or null for all."
+        }
+      },
+      "required": [
+        "query",
+        "document_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_page",
+    "description": "Return every numbered line of one page of one document.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_id",
+        "page"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_extraction",
+    "description": "Return the values the extraction model recorded for a document (optionally one option), each with its cited line and the result of every check.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "integer"
+        },
+        "option_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "document_id",
+        "option_name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "check_value",
+    "description": "Run every deterministic check on a candidate value: is it on the cited line, does the line's label fit the field, does it belong to the option, is the document the latest version, does the total add up, is there an amendment. Use it before proposing a correction.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "integer"
+        },
+        "option_name": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string",
+          "enum": [
+            "premium",
+            "taxes_fees",
+            "total",
+            "each_occurrence",
+            "general_aggregate",
+            "deductible"
+          ]
+        },
+        "value_text": {
+          "type": "string"
+        },
+        "line_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "option_name",
+        "field",
+        "value_text",
+        "line_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "submit_finding",
+    "description": "End the investigation with a finding. confirmed_error: the questioned value is wrong and you found the right one (give it with evidence). no_error: the questioned value is right (give its evidence). insufficient_evidence: the documents do not settle it; say what is missing. Never guess.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "confirmed_error",
+            "no_error",
+            "insufficient_evidence"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Two to four plain sentences a broker can read."
+        },
+        "document_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "option_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "premium",
+            "taxes_fees",
+            "total",
+            "each_occurrence",
+            "general_aggregate",
+            "deductible",
+            null
+          ]
+        },
+        "proposed_value_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The correct value as printed, for confirmed_error and no_error."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document_id": {
+                "type": "integer"
+              },
+              "line_id": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "document_id",
+              "line_id",
+              "quote"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "questioned_value_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The value the question is about, as printed or as the question states it (for example the amount a broker says is wrong). Null only if the question names no value."
+        }
+      },
+      "required": [
+        "verdict",
+        "explanation",
+        "document_id",
+        "option_name",
+        "field",
+        "proposed_value_text",
+        "evidence",
+        "questioned_value_text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "record_readings",
+    "description": "Record, for each spot in the order given, the printed label words, the option words and the field they name.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "readings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "spot": {
+                "type": "integer",
+                "description": "The spot number from the list."
+              },
+              "label_words": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The printed words that say what the amount is, copied exactly."
+              },
+              "label_line": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The id of the line the label words are on, e.g. p1L7."
+              },
+              "option_words": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The printed name of the option the amount belongs to, or null."
+              },
+              "option_line": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The id of the line the option name is on, or null."
+              },
+              "field": {
+                "type": "string",
+                "enum": [
+                  "premium",
+                  "taxes_fees",
+                  "total",
+                  "each_occurrence",
+                  "general_aggregate",
+                  "deductible",
+                  "other",
+                  "unclear"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "description": "One short sentence."
+              }
+            },
+            "required": [
+              "spot",
+              "label_words",
+              "label_line",
+              "option_words",
+              "option_line",
+              "field",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "readings"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

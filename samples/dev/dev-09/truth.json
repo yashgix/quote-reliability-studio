@@ -1,0 +1,187 @@
+{
+  "packet_id": "dev-09",
+  "layout": "E",
+  "description": "transposed table, three options as rows; fees and totals per option on page 2",
+  "traps": [
+    "transposed_table",
+    "two_options",
+    "fees_separate_page"
+  ],
+  "documents": [
+    {
+      "file": "aspen-hollow-Q-93318.pdf",
+      "carrier": "Aspen Hollow Insurance (fictional)",
+      "quote_number": "Q-93318",
+      "version_date": "2026-11-19",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Option 1",
+          "fields": {
+            "premium": {
+              "cents": 1140000,
+              "page": 1,
+              "printed": "$11,400.00"
+            },
+            "taxes_fees": {
+              "cents": 69900,
+              "page": 2,
+              "printed": "$699.00",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 30000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 39900
+                }
+              ]
+            },
+            "total": {
+              "cents": 1209900,
+              "page": 2,
+              "printed": "$12,099.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 250000,
+              "page": 1,
+              "printed": "$2,500"
+            }
+          }
+        },
+        {
+          "option_name": "Option 2",
+          "fields": {
+            "premium": {
+              "cents": 1325000,
+              "page": 1,
+              "printed": "$13,250.00"
+            },
+            "taxes_fees": {
+              "cents": 76375,
+              "page": 2,
+              "printed": "$763.75",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 30000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 46375
+                }
+              ]
+            },
+            "total": {
+              "cents": 1401375,
+              "page": 2,
+              "printed": "$14,013.75"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 100000,
+              "page": 1,
+              "printed": "$1,000"
+            }
+          }
+        },
+        {
+          "option_name": "Option 3",
+          "fields": {
+            "premium": {
+              "cents": 1590000,
+              "page": 1,
+              "printed": "$15,900.00"
+            },
+            "taxes_fees": {
+              "cents": 85650,
+              "page": 2,
+              "printed": "$856.50",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 30000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 55650
+                }
+              ]
+            },
+            "total": {
+              "cents": 1675650,
+              "page": 2,
+              "printed": "$16,756.50"
+            },
+            "each_occurrence": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "general_aggregate": {
+              "cents": 400000000,
+              "page": 1,
+              "printed": "$4,000,000"
+            },
+            "deductible": {
+              "cents": 0,
+              "page": 1,
+              "printed": "$0"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-09-c1",
+      "kind": "flag",
+      "claim": {
+        "file": "aspen-hollow-Q-93318.pdf",
+        "option_name": "Option 2",
+        "field": "total",
+        "cents": 1325000
+      },
+      "prompt": "Option 2 total is shown as $13,250.00 in the comparison. Right?",
+      "expected_verdict": "confirmed_error",
+      "expected_cents": 1401375,
+      "why": "the claimed total is the premium alone; page 2 adds $763.75 of taxes and fees"
+    },
+    {
+      "id": "dev-09-c2",
+      "kind": "complaint",
+      "claim": {
+        "file": "aspen-hollow-Q-93318.pdf",
+        "option_name": "Option 1",
+        "field": "each_occurrence",
+        "cents": 100000000
+      },
+      "prompt": "Client asked if Option 1 really has a $1,000,000 per occurrence limit. Can you confirm?",
+      "expected_verdict": "no_error",
+      "expected_cents": 100000000,
+      "why": "page 1 prints $1,000,000 in the Each Occurrence column for Option 1"
+    }
+  ]
+}

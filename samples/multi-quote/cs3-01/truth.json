@@ -1,0 +1,363 @@
+{
+ "packet_id": "cs3-01",
+ "layout": "column grid",
+ "description": "Two-version quote with three plans as columns, a revision suffix on the quote number and a supersedes line. Hired and Non-Owned Auto Each Occurrence is printed inside the CGL limits table. The revision changes premiums and Plan A general aggregate.",
+ "traps": [
+  "revision_suffix",
+  "coverage_qualifier_same_table",
+  "options_as_columns",
+  "total_includes_separate_fee_lines"
+ ],
+ "documents": [
+  {
+   "file": "HRU-CGL-60214.pdf",
+   "carrier": "Harbor Ridge Underwriters (fictional)",
+   "quote_number": "HRU-CGL-60214",
+   "version_date": "2026-02-03",
+   "superseded": true,
+   "identity": "revision",
+   "identity_note": "The later file HRU-CGL-60214-R1 states it supersedes quote HRU-CGL-60214 dated February 3, 2026.",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Plan A",
+     "fields": {
+      "premium": {
+       "cents": 948000,
+       "page": 1,
+       "printed": "$9,480.00"
+      },
+      "taxes_fees": {
+       "cents": 71452,
+       "page": 1,
+       "printed": "$250.00",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "Surplus Lines Tax",
+         "cents": 45030
+        },
+        {
+         "label": "Stamping Fee",
+         "cents": 1422
+        }
+       ]
+      },
+      "total": {
+       "cents": 1019452,
+       "page": 1,
+       "printed": "$10,194.52"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 250000,
+       "page": 1,
+       "printed": "$2,500"
+      }
+     }
+    },
+    {
+     "option_name": "Plan B",
+     "fields": {
+      "premium": {
+       "cents": 1185000,
+       "page": 1,
+       "printed": "$11,850.00"
+      },
+      "taxes_fees": {
+       "cents": 83066,
+       "page": 1,
+       "printed": "$250.00",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "Surplus Lines Tax",
+         "cents": 56288
+        },
+        {
+         "label": "Stamping Fee",
+         "cents": 1778
+        }
+       ]
+      },
+      "total": {
+       "cents": 1268066,
+       "page": 1,
+       "printed": "$12,680.66"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 100000,
+       "page": 1,
+       "printed": "$1,000"
+      }
+     }
+    },
+    {
+     "option_name": "Plan C",
+     "fields": {
+      "premium": {
+       "cents": 1472000,
+       "page": 1,
+       "printed": "$14,720.00"
+      },
+      "taxes_fees": {
+       "cents": 97128,
+       "page": 1,
+       "printed": "$250.00",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "Surplus Lines Tax",
+         "cents": 69920
+        },
+        {
+         "label": "Stamping Fee",
+         "cents": 2208
+        }
+       ]
+      },
+      "total": {
+       "cents": 1569128,
+       "page": 1,
+       "printed": "$15,691.28"
+      },
+      "each_occurrence": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "general_aggregate": {
+       "cents": 400000000,
+       "page": 1,
+       "printed": "$4,000,000"
+      },
+      "deductible": {
+       "cents": 500000,
+       "page": 1,
+       "printed": "$5,000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "file": "HRU-CGL-60214-R1.pdf",
+   "carrier": "Harbor Ridge Underwriters (fictional)",
+   "quote_number": "HRU-CGL-60214-R1",
+   "version_date": "2026-02-17",
+   "superseded": false,
+   "identity": "revision",
+   "identity_note": "States Revision 1 and that it supersedes quote HRU-CGL-60214 dated February 3, 2026.",
+   "pages_without_text": [],
+   "options": [
+    {
+     "option_name": "Plan A",
+     "fields": {
+      "premium": {
+       "cents": 986000,
+       "page": 1,
+       "printed": "$9,860.00"
+      },
+      "taxes_fees": {
+       "cents": 73314,
+       "page": 1,
+       "printed": "$733.14",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "SL Tax",
+         "cents": 46835
+        },
+        {
+         "label": "Stamping Fee",
+         "cents": 1479
+        }
+       ]
+      },
+      "total": {
+       "cents": 1059314,
+       "page": 1,
+       "printed": "$10,593.14"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 300000000,
+       "page": 1,
+       "printed": "$3,000,000"
+      },
+      "deductible": {
+       "cents": 250000,
+       "page": 1,
+       "printed": "$2,500"
+      }
+     }
+    },
+    {
+     "option_name": "Plan B",
+     "fields": {
+      "premium": {
+       "cents": 1231000,
+       "page": 1,
+       "printed": "$12,310.00"
+      },
+      "taxes_fees": {
+       "cents": 85318,
+       "page": 1,
+       "printed": "$853.18",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "SL Tax",
+         "cents": 58472
+        },
+        {
+         "label": "Stamping Fee",
+         "cents": 1846
+        }
+       ]
+      },
+      "total": {
+       "cents": 1316318,
+       "page": 1,
+       "printed": "$13,163.18"
+      },
+      "each_occurrence": {
+       "cents": 100000000,
+       "page": 1,
+       "printed": "$1,000,000"
+      },
+      "general_aggregate": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "deductible": {
+       "cents": 150000,
+       "page": 1,
+       "printed": "$1,500"
+      }
+     }
+    },
+    {
+     "option_name": "Plan C",
+     "fields": {
+      "premium": {
+       "cents": 1572000,
+       "page": 1,
+       "printed": "$15,720.00"
+      },
+      "taxes_fees": {
+       "cents": 102028,
+       "page": 1,
+       "printed": "$1,020.28",
+       "lines": [
+        {
+         "label": "Policy Fee",
+         "cents": 25000
+        },
+        {
+         "label": "SL Tax",
+         "cents": 74670
+        },
+        {
+         "label": "Stamping Fee",
+         "cents": 2358
+        }
+       ]
+      },
+      "total": {
+       "cents": 1674028,
+       "page": 1,
+       "printed": "$16,740.28"
+      },
+      "each_occurrence": {
+       "cents": 200000000,
+       "page": 1,
+       "printed": "$2,000,000"
+      },
+      "general_aggregate": {
+       "cents": 400000000,
+       "page": 1,
+       "printed": "$4,000,000"
+      },
+      "deductible": {
+       "cents": 500000,
+       "page": 1,
+       "printed": "$5,000"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "investigation_cases": [
+  {
+   "id": "cs3-01-c1",
+   "kind": "complaint",
+   "claim": {
+    "file": "HRU-CGL-60214-R1.pdf",
+    "option_name": "Plan B",
+    "field": "total",
+    "cents": 1231000
+   },
+   "prompt": "On the revised quote the tool recorded the Plan B total as $12,310.00, but that looks like the premium alone. The Total Due line shows $13,163.18. Which is right?",
+   "expected_verdict": "confirmed_error",
+   "expected_cents": 1316318,
+   "ambiguous_question": false,
+   "why": "The Total Due row prints $13,163.18 for Plan B, which is the premium plus policy fee, surplus lines tax and stamping fee."
+  },
+  {
+   "id": "cs3-01-c2",
+   "kind": "flag",
+   "claim": {
+    "file": "HRU-CGL-60214.pdf",
+    "option_name": "Plan A",
+    "field": "general_aggregate",
+    "cents": 200000000
+   },
+   "prompt": "The revised quote shows a $3,000,000 aggregate for Plan A, but the original file was recorded at $2,000,000. Is the recorded value in the original file wrong?",
+   "expected_verdict": "no_error",
+   "expected_cents": 200000000,
+   "ambiguous_question": false,
+   "why": "The original quote prints a $2,000,000 General Aggregate for Plan A. The revision changed it, but this file is recorded as printed."
+  }
+ ]
+}

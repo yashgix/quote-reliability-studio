@@ -1,0 +1,152 @@
+{
+  "packet_id": "dev-02",
+  "layout": "A",
+  "description": "clean control: two carriers, one page each, different deductibles",
+  "traps": [],
+  "documents": [
+    {
+      "file": "cedar-ridge-Q-7731.pdf",
+      "carrier": "Cedar Ridge Insurance (fictional)",
+      "quote_number": "Q-7731",
+      "version_date": "2026-11-09",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Quote",
+          "fields": {
+            "premium": {
+              "cents": 1245000,
+              "page": 1,
+              "printed": "$12,450.00"
+            },
+            "taxes_fees": {
+              "cents": 62350,
+              "page": 1,
+              "printed": "$623.50",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 25000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 37350
+                }
+              ]
+            },
+            "total": {
+              "cents": 1307350,
+              "page": 1,
+              "printed": "$13,073.50"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 250000,
+              "page": 1,
+              "printed": "$2,500"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "bluestone-Q-55102.pdf",
+      "carrier": "Bluestone Specialty (fictional)",
+      "quote_number": "Q-55102",
+      "version_date": "2026-11-11",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Quote",
+          "fields": {
+            "premium": {
+              "cents": 1498000,
+              "page": 1,
+              "printed": "$14,980.00"
+            },
+            "taxes_fees": {
+              "cents": 97420,
+              "page": 1,
+              "printed": "$974.20",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 30000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 59920
+                },
+                {
+                  "label": "Inspection Fee",
+                  "cents": 7500
+                }
+              ]
+            },
+            "total": {
+              "cents": 1595420,
+              "page": 1,
+              "printed": "$15,954.20"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 1000000,
+              "page": 1,
+              "printed": "$10,000"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-02-c1",
+      "kind": "flag",
+      "claim": {
+        "file": "bluestone-Q-55102.pdf",
+        "option_name": "Quote",
+        "field": "premium",
+        "cents": 1245000
+      },
+      "prompt": "The extraction shows Bluestone premium as $12,450.00. Is that right?",
+      "expected_verdict": "confirmed_error",
+      "expected_cents": 1498000,
+      "why": "that figure is the Cedar Ridge premium; Bluestone prints a different premium"
+    },
+    {
+      "id": "dev-02-c2",
+      "kind": "complaint",
+      "claim": {
+        "file": "cedar-ridge-Q-7731.pdf",
+        "option_name": "Quote",
+        "field": "total",
+        "cents": 1307350
+      },
+      "prompt": "I told the plumber Cedar Ridge was $13,073.50 all in. Is that what the quote says?",
+      "expected_verdict": "no_error",
+      "expected_cents": 1307350,
+      "why": "the Cedar Ridge total on page 1 is exactly that amount"
+    }
+  ]
+}

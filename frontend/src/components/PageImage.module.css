@@ -1,0 +1,53 @@
+.page {
+  position: relative;
+  width: 100%;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 32, 0.06),
+    var(--shadow-paper);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.band {
+  position: absolute;
+  margin: -3px -6px;
+  padding: 3px 6px;
+  box-sizing: content-box;
+  border-radius: 3px;
+  background: var(--highlight-band);
+}
+
+.box {
+  position: absolute;
+  margin: -2px;
+  padding: 2px;
+  box-sizing: content-box;
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+  background: var(--highlight-box);
+}
+
+.line {
+  position: absolute;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.line:hover {
+  border-color: var(--accent);
+  background: var(--highlight-band);
+}
+
+.picked,
+.picked:hover {
+  border-color: var(--accent);
+  background: var(--highlight-box);
+}

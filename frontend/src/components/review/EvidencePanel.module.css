@@ -1,0 +1,364 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.headContext {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: 16px;
+}
+
+.headFile {
+  overflow: hidden;
+  max-width: 100%;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headFile::after {
+  content: "/";
+  margin-left: var(--space-2);
+  color: var(--line-strong);
+  font-family: var(--font);
+}
+
+.headLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.headValue {
+  font-size: var(--text-2xl);
+  line-height: 36px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.section > h3,
+.sectionHead > h3 {
+  font-size: var(--text-2xs);
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.linkButton {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  text-decoration: underline;
+}
+
+.quote {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--sunken);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  line-height: 18px;
+  white-space: pre-wrap;
+}
+
+.quoteId {
+  flex: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Why a value is not verified leads the panel, before any evidence. */
+.attention {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--warn) 22%, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--warn-soft);
+}
+
+.attention > h3 {
+  font-size: var(--text-2xs);
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.attentionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attentionItem {
+  display: flex;
+  gap: 10px;
+  font-size: var(--text-base);
+  line-height: 21px;
+}
+
+.attentionItem > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.attentionBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+  width: 100%;
+}
+
+.attentionLead {
+  font-weight: 600;
+}
+
+.attentionDetail {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.attentionDetail > summary {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.refs {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.ref {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--warn) 16%, transparent);
+  background: transparent;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.refs li:first-child .ref {
+  border-top: none;
+}
+
+.ref:hover .refWhere,
+.refActive .refWhere {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.refWhere {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.refAmount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.checks > summary {
+  gap: var(--space-2);
+  color: var(--ink-2);
+}
+
+.pips {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--chart-neutral);
+}
+
+.pipPass {
+  background: var(--ok);
+}
+
+.pipWarn {
+  background: #e0a33a;
+}
+
+.pipFail {
+  background: var(--bad);
+}
+
+.feeLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.feeLines h4 {
+  color: var(--ink-2);
+}
+
+.parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parts li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.parts li:last-child {
+  border-bottom: none;
+}
+
+.actionsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.versionWarning {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.costLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1) var(--space-3);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.costLine .linkButton {
+  color: var(--agent);
+  font-size: var(--text-xs);
+}
+
+.investigation {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--agent) 25%, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--agent-soft);
+}
+
+.investigation > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.investigation a {
+  font-weight: 500;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pagerButtons {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pickWell {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--sunken);
+}
+
+.agentIcon {
+  color: var(--agent);
+}

@@ -1,0 +1,142 @@
+{
+  "packet_id": "dev-05",
+  "layout": "B",
+  "description": "two options (Base, Enhanced); taxes and fees schedule on page 2",
+  "traps": [
+    "two_options",
+    "fees_separate_page",
+    "same_amount_two_labels"
+  ],
+  "documents": [
+    {
+      "file": "summit-ridge-Q-41007.pdf",
+      "carrier": "Summit Ridge Underwriters (fictional)",
+      "quote_number": "Q-41007",
+      "version_date": "2026-11-15",
+      "superseded": false,
+      "pages_without_text": [],
+      "options": [
+        {
+          "option_name": "Base",
+          "fields": {
+            "premium": {
+              "cents": 2150000,
+              "page": 1,
+              "printed": "$21,500.00"
+            },
+            "taxes_fees": {
+              "cents": 112400,
+              "page": 2,
+              "printed": "$1,124.00",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 35000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 77400
+                }
+              ]
+            },
+            "total": {
+              "cents": 2262400,
+              "page": 2,
+              "printed": "$22,624.00"
+            },
+            "each_occurrence": {
+              "cents": 100000000,
+              "page": 1,
+              "printed": "$1,000,000"
+            },
+            "general_aggregate": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "deductible": {
+              "cents": 500000,
+              "page": 1,
+              "printed": "$5,000"
+            }
+          }
+        },
+        {
+          "option_name": "Enhanced",
+          "fields": {
+            "premium": {
+              "cents": 2790000,
+              "page": 1,
+              "printed": "$27,900.00"
+            },
+            "taxes_fees": {
+              "cents": 135440,
+              "page": 2,
+              "printed": "$1,354.40",
+              "lines": [
+                {
+                  "label": "Policy Fee",
+                  "cents": 35000
+                },
+                {
+                  "label": "Surplus Lines Tax",
+                  "cents": 100440
+                }
+              ]
+            },
+            "total": {
+              "cents": 2925440,
+              "page": 2,
+              "printed": "$29,254.40"
+            },
+            "each_occurrence": {
+              "cents": 200000000,
+              "page": 1,
+              "printed": "$2,000,000"
+            },
+            "general_aggregate": {
+              "cents": 400000000,
+              "page": 1,
+              "printed": "$4,000,000"
+            },
+            "deductible": {
+              "cents": 250000,
+              "page": 1,
+              "printed": "$2,500"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "investigation_cases": [
+    {
+      "id": "dev-05-c1",
+      "kind": "flag",
+      "claim": {
+        "file": "summit-ridge-Q-41007.pdf",
+        "option_name": "Enhanced",
+        "field": "total",
+        "cents": 2790000
+      },
+      "prompt": "The Enhanced option total reads $27,900.00. Is that right?",
+      "expected_verdict": "confirmed_error",
+      "expected_cents": 2925440,
+      "why": "the claimed total leaves out $1,354.40 of fees printed on page 2"
+    },
+    {
+      "id": "dev-05-c2",
+      "kind": "complaint",
+      "claim": {
+        "file": "summit-ridge-Q-41007.pdf",
+        "option_name": "Enhanced",
+        "field": "total",
+        "cents": null
+      },
+      "prompt": "Client says the Option 2 price we sent is way off.",
+      "expected_verdict": "insufficient_evidence",
+      "expected_cents": null,
+      "why": "the complaint names no figure and there is no sent proposal to compare against; the quote itself is internally consistent"
+    }
+  ]
+}
