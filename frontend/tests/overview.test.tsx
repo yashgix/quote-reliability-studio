@@ -158,9 +158,7 @@ describe("Evaluate overview", () => {
       ),
     ).toBeVisible();
     expect(
-      screen.getByText(
-        /^Held-out \(kept aside\) · 3 Dec 2026, \d\d:\d\d · commit 8145d38 · quote set 1b3e0bc7$/,
-      ),
+      screen.getByText(/^Held-out \(kept aside\) · commit 8145d38 · quote set 1b3e0bc7$/),
     ).toBeVisible();
     expect(
       screen.getByText(
@@ -185,7 +183,7 @@ describe("Evaluate overview", () => {
       await screen.findByText("The first stored run on the held-out and fresh sets"),
     );
     expect(await screen.findByRole("columnheader", { name: /^Fresh confirmation/ })).toBeVisible();
-    expect(screen.getByText(/^Fresh confirmation · 3 Dec 2026/)).toBeVisible();
+    expect(screen.getByText(/^Fresh confirmation · commit/)).toBeVisible();
     const links = screen.getByRole("navigation", { name: "All results" });
     await user.click(within(links).getByRole("button", { name: "Simple rules compared" }));
     expect(screen.getByRole("tab", { name: "Simple rules compared" })).toHaveAttribute(
@@ -277,7 +275,7 @@ describe("Evaluate overview", () => {
     const { unmount } = renderApp("/evaluate");
     const correction = await screen.findByText("The code that ran was f53b9d7.");
     expect(correction.closest("section")).toHaveTextContent("Investigation agent");
-    expect(correction.parentElement).toHaveTextContent(/^Correction · 3 Dec 2026/);
+    expect(correction.parentElement).toHaveTextContent(/^Correction The code/);
     unmount();
 
     renderApp("/evaluate?tab=investigations");

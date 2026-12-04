@@ -7,7 +7,7 @@ import {
   runContext,
   words,
 } from "../../lib/evalMetrics";
-import { formatDateTime, shortCommit } from "../../lib/format";
+import { shortCommit } from "../../lib/format";
 import { modelLabel, useEvals, useHealth } from "../../lib/queries";
 import { Conclusion } from "./Conclusion";
 import styles from "./Evaluate.module.css";
@@ -49,8 +49,8 @@ function separateRunNote(
   const samePackets = packets(run) === packets(comparison);
   const inputs = known ? (samePackets ? " Same packets." : " Different packets.") : "";
   return (
-    `Separate run from the model comparison: this one ran ${formatDateTime(run.created_at)} at commit ` +
-    `${shortCommit(run.commit)}, the comparison ${formatDateTime(comparison.created_at)} at commit ` +
+    `Separate run from the model comparison: this one ran at commit ` +
+    `${shortCommit(run.commit)}, the comparison at commit ` +
     `${shortCommit(comparison.commit)}.${theirs}${inputs}`
   );
 }

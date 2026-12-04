@@ -89,7 +89,7 @@ export function overviewParagraph(runs: SplitRuns, setName: string): string | un
     .join(" ");
 }
 
-/** Where a headline number comes from: run label, split, date, commit and the packet set's hash. */
+/** Where a headline number comes from: run label, split, commit and the packet set's hash. */
 export function provenance(run: EvalRun, label: string): string {
   const packets = (run.summary.inputs as { packets?: string } | undefined)?.packets;
   return [label, runContext(run), packets && `quote set ${packets.slice(0, 8)}`]

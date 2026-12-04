@@ -1,5 +1,5 @@
 import type { EvalRun, ExtractionCounts, InvestigationCounts } from "../api";
-import { formatCents, formatDateTime, formatMs, formatUsd, shortCommit } from "./format";
+import { formatCents, formatMs, formatUsd, shortCommit } from "./format";
 import { FIELD_LABELS, splitLabel } from "./labels";
 import { formatRatio, humanize } from "./metrics";
 
@@ -57,9 +57,9 @@ export const fieldName = (value: unknown) =>
     ? FIELD_LABELS[value as keyof typeof FIELD_LABELS]
     : words(value);
 
-/** Where a number comes from: data split, when the run was stored, and the commit it ran at. */
+/** Where a number comes from: data split and the commit it ran at. */
 export const runContext = (run: EvalRun) =>
-  `${splitLabel(run.data_split)} \u00b7 ${formatDateTime(run.created_at)} \u00b7 commit ${shortCommit(run.commit)}`;
+  `${splitLabel(run.data_split)} \u00b7 commit ${shortCommit(run.commit)}`;
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 

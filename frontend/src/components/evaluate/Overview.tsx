@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import type { EvalRun } from "../../api";
-import { formatDateTime, shortCommit } from "../../lib/format";
+import { shortCommit } from "../../lib/format";
 import { answersHeadline } from "../../lib/evalMetrics";
 import { isRecheck, splitLabel } from "../../lib/labels";
 import {
@@ -414,15 +414,13 @@ function Headline({ columns, caption }: { columns: ResultColumn[]; caption: stri
   );
 }
 
-/** Date and commit of the run behind a group, with a marker that links to its corrections and notes. */
+/** Commit of the run behind a group, with a marker that links to its corrections and notes. */
 function RunLabel({ group, run }: { group: HeadlineGroup; run?: EvalRun }) {
   if (!run) return <span className="meta">No run</span>;
   const notes = run.annotations?.filter((note) => note.kind !== "cause").length ?? 0;
   return (
     <span className={styles.runLabel}>
-      <span className="meta">
-        {formatDateTime(run.created_at)} · commit {shortCommit(run.commit)}
-      </span>
+      <span className="meta">commit {shortCommit(run.commit)}</span>
       {notes > 0 && (
         <a
           className={styles.caveat}
@@ -517,7 +515,6 @@ function Rechecks({ runs }: { runs: EvalRun[] }) {
             <li key={run.id}>
               <span>{splitLabel(run.data_split)}</span>
               {summary && <span className="num">{answersHeadline(summary)}</span>}
-              <span className="meta">Run on {formatDateTime(run.created_at)}.</span>
             </li>
           );
         })}

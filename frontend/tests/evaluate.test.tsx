@@ -181,9 +181,7 @@ describe("Evaluate", () => {
         "Observed: wrong fixes that passed every check, 1 of 16 (6.3%) for every model.",
       ),
     ).toBeVisible();
-    expect(screen.getAllByText(/Development · .* · commit 95b3a32-dirty/).length).toBeGreaterThan(
-      1,
-    );
+    expect(screen.getAllByText(/Development · commit 95b3a32-dirty/).length).toBeGreaterThan(1);
     const safety = screen.getAllByText("Wrong fixes that passed every check")[0]
       ?.nextElementSibling;
     expect(safety).toHaveTextContent("1 of 16 (6.3%)");

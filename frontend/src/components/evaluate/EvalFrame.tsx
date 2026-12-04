@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { EvalRun } from "../../api";
-import { formatDateTime, shortCommit } from "../../lib/format";
+import { shortCommit } from "../../lib/format";
 import { runSplitLabel } from "../../lib/labels";
 import { Tag } from "../Tag";
 import { Annotations } from "./Annotations";
@@ -24,7 +24,6 @@ export function EvalFrame({ run, method, others, othersLabel, onPick, children }
     <article className={styles.card}>
       <div className={styles.cardMeta}>
         <Tag tone={run.data_split === "heldout" ? "accent" : "neutral"}>{runSplitLabel(run)}</Tag>
-        <span>{formatDateTime(run.created_at)}</span>
       </div>
       <Annotations annotations={run.annotations} />
       {children}
@@ -43,7 +42,7 @@ export function EvalFrame({ run, method, others, othersLabel, onPick, children }
             {others.map((item) => (
               <li key={item.id}>
                 <button type="button" className={styles.linkButton} onClick={() => onPick(item)}>
-                  {formatDateTime(item.created_at)}, commit {shortCommit(item.commit)}
+                  Run {item.id}, commit {shortCommit(item.commit)}
                 </button>
               </li>
             ))}
