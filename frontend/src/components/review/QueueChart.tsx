@@ -12,8 +12,8 @@ import {
 import { standingValues } from "../../lib/labels";
 import styles from "./QueueChart.module.css";
 
-/** Bottom to top: finished work, values the checks cleared, then what still needs a person. */
-const STACK: QueueSeries[] = ["decided", "passed", "waiting"];
+/** In drawing order. The legend and the table list them the other way round, waiting first. */
+const SERIES: QueueSeries[] = ["decided", "passed", "waiting"];
 
 /** The account list filter each series stands for; decided values have no filter of their own. */
 const FILTER_OF: Partial<Record<QueueSeries, "attention" | "clear">> = {
@@ -105,15 +105,15 @@ function Plot({ points, onFilter }: PlotProps) {
   const [focus, setFocus] = useState<QueueSeries>();
   const narrow = width < 520;
   const height = narrow ? HEIGHT.narrow : HEIGHT.wide;
-  const total = (point: QueuePoint) => point.decided + point.passed + point.waiting;
-  const step = niceStep(Math.max(...points.map(total)));
-  const top = Math.max(step, Math.ceil(Math.max(...points.map(total)) / step) * step);
+  const highest = Math.max(...points.flatMap((point) => SERIES.map((series) => point[series])));
+  const step = niceStep(highest);
+  const top = Math.max(step, Math.ceil(highest / step) * step);
   const inner = { w: Math.max(1, width - PAD.left - PAD.right), h: height - PAD.top - PAD.bottom };
   // Events are evenly spaced in time order: many land within minutes, so a time scale would hide them.
   const x = (i: number) =>
     PAD.left + (points.length === 1 ? inner.w / 2 : (i * inner.w) / (points.length - 1));
   const y = (count: number) => PAD.top + inner.h - (count / top) * inner.h;
-  const layers = stackLayers(points, x, y);
+  const layers = seriesLayers(points, x, y);
   const ticks = Array.from({ length: top / step + 1 }, (_, i) => i * step);
   const shown = active === undefined ? undefined : points[active];
 
@@ -153,7 +153,7 @@ function Plot({ points, onFilter }: PlotProps) {
           aria-label={`Review queue after each of ${points.length} events. Use the arrow keys to move between them. The table below lists every number.`}
         >
           <defs>
-            {STACK.map((series) => (
+            {SERIES.map((series) => (
               <linearGradient key={series} id={`queue-fill-${series}`} x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0%" className={styles[`stop-${series}`]} stopOpacity={0.32} />
                 <stop offset="100%" className={styles[`stop-${series}`]} stopOpacity={0.04} />
@@ -181,7 +181,7 @@ function Plot({ points, onFilter }: PlotProps) {
             </g>
           ))}
           <g className={styles.areas}>
-            {STACK.map((series) => (
+            {SERIES.map((series) => (
               <g
                 key={series}
                 className={focus && focus !== series ? styles.dimmed : undefined}
@@ -199,11 +199,11 @@ function Plot({ points, onFilter }: PlotProps) {
           {shown && active !== undefined && (
             <g className={styles.cursor}>
               <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={PAD.top + inner.h} />
-              {STACK.map((series) => (
+              {SERIES.map((series) => (
                 <circle
                   key={series}
                   cx={x(active)}
-                  cy={y(cumulative(shown, series))}
+                  cy={y(shown[series])}
                   r={3.5}
                   className={styles[`dot-${series}`]}
                 />
@@ -246,22 +246,18 @@ function Plot({ points, onFilter }: PlotProps) {
   );
 }
 
-const cumulative = (point: QueuePoint, series: QueueSeries) =>
-  STACK.slice(0, STACK.indexOf(series) + 1).reduce((sum, name) => sum + point[name], 0);
-
-function stackLayers(
+/** Each series is drawn from zero, so the height of its line is its own count. */
+function seriesLayers(
   points: QueuePoint[],
   x: (i: number) => number,
   y: (count: number) => number,
 ): Record<QueueSeries, { band: string; line: string }> {
-  const edge = (series?: QueueSeries): Point[] =>
-    points.map((point, i) => [x(i), y(series ? cumulative(point, series) : 0)]);
-  const entries = STACK.map((series, index) => {
-    const upper = edge(series);
-    return [
-      series,
-      { band: monotoneBand(upper, edge(STACK[index - 1])), line: monotonePath(upper) },
-    ];
+  const edge = (count: (point: QueuePoint) => number): Point[] =>
+    points.map((point, i) => [x(i), y(count(point))]);
+  const zero = edge(() => 0);
+  const entries = SERIES.map((series) => {
+    const upper = edge((point) => point[series]);
+    return [series, { band: monotoneBand(upper, zero), line: monotonePath(upper) }];
   });
   return Object.fromEntries(entries) as Record<QueueSeries, { band: string; line: string }>;
 }
@@ -314,7 +310,7 @@ function Tooltip({ point, left, width }: { point: QueuePoint; left: number; widt
       <span className={styles.tooltipTime}>{pointTime(point)}</span>
       <span className={styles.tooltipText}>{point.event.text}</span>
       <dl className={styles.tooltipCounts}>
-        {STACK.toReversed().map((series) => (
+        {SERIES.toReversed().map((series) => (
           <div key={series}>
             <dt>
               <span className={`${styles.swatch} ${styles[`swatch-${series}`]}`} aria-hidden />
@@ -337,7 +333,7 @@ interface LegendProps {
 function Legend({ last, focus, onFocus }: LegendProps) {
   return (
     <div className={styles.legend} role="group" aria-label="Series">
-      {STACK.toReversed().map((series) => (
+      {SERIES.toReversed().map((series) => (
         <button
           key={series}
           type="button"
@@ -374,7 +370,7 @@ function PointTable({ points }: { points: QueuePoint[] }) {
             <tr>
               <th>Time</th>
               <th>What happened</th>
-              {STACK.toReversed().map((series) => (
+              {SERIES.toReversed().map((series) => (
                 <th key={series} className="right">
                   {SERIES_LABELS[series]}
                 </th>
@@ -386,7 +382,7 @@ function PointTable({ points }: { points: QueuePoint[] }) {
               <tr key={`${point.event.at}-${i}`}>
                 <td className="num">{pointTime(point)}</td>
                 <td>{point.event.text}</td>
-                {STACK.toReversed().map((series) => (
+                {SERIES.toReversed().map((series) => (
                   <td key={series} className="right num">
                     {point[series]}
                   </td>
@@ -440,7 +436,7 @@ function Summary({ accounts, valuesOf, last }: SummaryProps) {
         role="img"
         aria-label={`Of ${total} values, ${last.passed} passed every check, ${last.waiting} wait for review and ${last.decided} were decided by a person.`}
       >
-        {STACK.toReversed().map((series) => (
+        {SERIES.toReversed().map((series) => (
           <span
             key={series}
             className={styles[`swatch-${series}`]}

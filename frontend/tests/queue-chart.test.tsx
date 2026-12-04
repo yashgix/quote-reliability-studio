@@ -101,6 +101,16 @@ describe("review queue chart", () => {
     expect(within(chart).getAllByRole("row")).toHaveLength(4);
   });
 
+  it("draws each line from zero, so equal counts draw the same line", async () => {
+    mockApi(routes([account, uploadedAccount], { 1: values, 2: values }));
+    renderApp("/review");
+    const chart = await screen.findByRole("region", { name: "Review queue over time" });
+    const line = (series: string) =>
+      chart.querySelector(`[data-series="${series}"] path:last-child`)?.getAttribute("d");
+    await waitFor(() => expect(line("passed")).toContain("C"));
+    expect(line("waiting")).toBe(line("passed"));
+  });
+
   it("opens an account from a point by keyboard", async () => {
     const user = userEvent.setup();
     mockApi(routes([account], { 1: values }));

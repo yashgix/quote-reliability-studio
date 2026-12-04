@@ -52,7 +52,7 @@ export function monotonePath(points: Point[]): string {
   return first ? `M${first[0]},${first[1]}${monotoneSegments(points)}` : "";
 }
 
-/** The band between a smooth upper and lower curve, for one layer of a stacked area. */
+/** The filled area between a smooth upper and lower curve. */
 export function monotoneBand(upper: Point[], lower: Point[]): string {
   const reversed = lower.toReversed();
   const [start] = reversed;
